@@ -2,130 +2,275 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#16a34a" />
-  <title>Sprossly v2 — Habit-Tracker & Monster-Box</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#14532d" />
+  <title>Sprossly</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <style>
     :root {
-      --bg: #f3fbf5; --card: #ffffff; --card-soft: #e8f7ec; --ink: #0f2918;
-      --muted: #4b6b55; --green: #16a34a; --green-dark: #14532d; --green-light: #dcfce7;
-      --danger: #dc2626; --warn: #d97706; --border: #cde8d5;
-      --shadow: 0 10px 24px rgba(20, 83, 45, 0.08); --radius: 18px;
+      --bg: #eff8f1;
+      --card: #ffffff;
+      --card-soft: #e6f5ea;
+      --ink: #0f2918;
+      --muted: #4b6b55;
+      --green: #16a34a;
+      --green-dark: #14532d;
+      --green-light: #dcfce7;
+      --amber: #d97706;
+      --danger: #dc2626;
+      --border: #b8dfc3;
+      --shadow: 0 8px 20px rgba(20, 83, 45, 0.09);
+      --radius: 20px;
+      --paper: #fdf8ec;
+      --paper-border: #dfd0ad;
     }
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
-      margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: linear-gradient(180deg, #e7f8ec 0%, var(--bg) 40%, #f8fcf9 100%);
-      color: var(--ink); min-height: 100vh; padding-bottom: 84px;
+      margin: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(134,239,172,0.28), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(254,240,138,0.2), transparent 32%),
+        linear-gradient(180deg, #e5f6e9 0%, var(--bg) 45%, #f6fbf7 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      padding-bottom: 92px;
     }
     header {
-      position: sticky; top: 0; z-index: 20;
-      background: rgba(255,255,255,0.94); backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border); padding: 10px 14px;
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255,255,255,0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--border);
+      padding: 10px 14px;
       display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
     }
-    .brand { font-weight: 800; font-size: 1.15rem; color: var(--green-dark); }
-    .date-bar, .badges, .row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-    .pill {
-      background: var(--card-soft); border: 1px solid var(--border);
-      padding: 5px 11px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; color: var(--green-dark);
+    .brand {
+      display: flex; align-items: center; gap: 8px;
+      font-weight: 900; font-size: 1.25rem; color: var(--green-dark); letter-spacing: -0.02em;
     }
+    .brand-leaf {
+      width: 30px; height: 30px; border-radius: 10px;
+      background: linear-gradient(135deg, #22c55e, #14532d);
+      display: grid; place-items: center; color: #fff; font-size: 1.05rem;
+      box-shadow: 0 3px 8px rgba(20,83,45,0.25);
+    }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .pill {
+      background: var(--card-soft); border: 1.5px solid var(--border);
+      padding: 5px 11px; border-radius: 999px; font-size: 0.82rem; font-weight: 800; color: var(--green-dark);
+    }
+    .date-bar button { padding: 6px 10px; border-radius: 10px; font-size: 0.85rem; }
     button {
-      cursor: pointer; border: 1px solid var(--border); background: var(--card); color: var(--ink);
-      border-radius: 12px; padding: 8px 12px; font-weight: 600; transition: transform 0.08s ease, background 0.15s ease;
+      cursor: pointer; border: 1.5px solid var(--border); background: var(--card); color: var(--ink);
+      border-radius: 12px; padding: 8px 13px; font-weight: 700; font-family: inherit;
+      transition: transform 0.08s ease, background 0.15s ease, box-shadow 0.15s ease;
     }
     button:hover { background: var(--card-soft); }
-    button:active { transform: scale(0.97); }
-    button.primary { background: var(--green); color: #fff; border-color: var(--green); }
-    button.danger { background: #fef2f2; color: var(--danger); border-color: #fecaca; }
-    main { max-width: 1040px; margin: 16px auto; padding: 0 14px; }
-    .panel { display: none; }
+    button:active { transform: scale(0.96); }
+    button.primary {
+      background: linear-gradient(180deg, #22c55e, #15803d);
+      color: #fff; border-color: #14532d;
+      box-shadow: 0 3px 0 #14532d;
+    }
+    button.primary:active { box-shadow: 0 1px 0 #14532d; transform: translateY(2px); }
+    button.danger { background: #fef2f2; color: var(--danger); border-color: #fca5a5; }
+    main { max-width: 1020px; margin: 14px auto; padding: 0 12px; }
+    .panel { display: none; animation: fadeIn 0.22s ease; }
     .panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
     .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      background: var(--card); border: 2px solid var(--border); border-radius: var(--radius);
       padding: 16px; box-shadow: var(--shadow); margin-bottom: 14px;
     }
-    h2, h3 { margin: 0 0 8px; color: var(--green-dark); }
-    .muted { color: var(--muted); font-size: 0.88rem; }
-    .progress-wrap { background: #e5f3e8; border-radius: 999px; height: 11px; overflow: hidden; margin: 8px 0; }
-    .progress-bar { background: linear-gradient(90deg, #22c55e, #15803d); height: 100%; transition: width 0.25s ease; }
+    h2, h3 { margin: 0 0 8px; color: var(--green-dark); letter-spacing: -0.01em; }
+    .muted { color: var(--muted); font-size: 0.87rem; }
+    .tiny { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+    .progress-wrap { background: #dff2e4; border: 1px solid #b8dfc3; border-radius: 999px; height: 12px; overflow: hidden; margin: 8px 0; }
+    .progress-bar { background: linear-gradient(90deg, #4ade80, #15803d); height: 100%; transition: width 0.3s ease; }
 
-    /* Monster stage + settings + pet reaction */
-    .stage {
-      position: relative; border-radius: 20px; padding: 22px; min-height: 250px;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      border: 2px solid #14532d; overflow: hidden; cursor: pointer; user-select: none;
-      box-shadow: inset 0 0 40px rgba(0,0,0,0.45), 0 12px 24px rgba(15,41,24,0.2);
-    }
-    .stage.forest { background: radial-gradient(circle at 50% 25%, #24633e 0%, #0d2618 80%); }
-    .stage.moonlake { background: radial-gradient(circle at 50% 20%, #1e4d6b 0%, #0a1b2a 82%); }
-    .stage.ember { background: radial-gradient(circle at 50% 25%, #7c2d12 0%, #27100b 82%); }
-    .monster-wrap { position: relative; transition: transform 0.25s ease; }
-    .monster-wrap.pet { transform: scale(1.1) rotate(-3deg); }
-    .monster-svg { width: 175px; height: 175px; filter: drop-shadow(0 12px 14px rgba(0,0,0,0.55)); animation: floaty 3.2s ease-in-out infinite; }
-    @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-    .acc-badge {
-      position: absolute; top: -10px; right: -8px; background: rgba(255,255,255,0.92);
-      color: #0f2918; font-size: 0.78rem; font-weight: 800; padding: 4px 8px; border-radius: 999px;
-    }
-    .reaction {
-      position: absolute; top: 12px; left: 14px; background: rgba(0,0,0,0.55); color: #fff;
-      padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
-    }
-
+    /* Habits & Gegen-Habit */
     .habit-row {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 11px; border: 1px solid var(--border); border-radius: 14px; background: #fbfffc; margin-bottom: 9px;
+      padding: 11px 12px; border: 1.5px solid var(--border); border-radius: 15px;
+      background: #fbfffc; margin-bottom: 9px;
     }
+    .habit-row.done { background: #ecfdf5; border-color: #4ade80; }
+    .habit-check { width: 22px; height: 22px; accent-color: var(--green); cursor: pointer; flex-shrink: 0; }
+    .tag { font-size: 0.72rem; padding: 2px 8px; border-radius: 999px; background: var(--green-light); color: var(--green-dark); font-weight: 800; }
     .order-box {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 12px 14px; border-radius: 14px; border: 1px solid var(--border); background: #f4f8f5;
+      padding: 12px 14px; border-radius: 16px; border: 1.5px solid var(--border); background: #f3f7f4;
+      transition: background 0.25s ease, border-color 0.25s ease;
     }
-    .order-box.active-order { background: #fff5f5; border-color: #fecaca; }
-    .ampel-ok { color: var(--green-dark); font-weight: 700; }
-    .ampel-warn { color: var(--warn); font-weight: 800; }
-    .ampel-over { color: var(--danger); font-weight: 800; }
+    .order-box.has-order { background: #fff1f2; border-color: #fda4af; }
+    .ampel-ok { color: var(--green-dark); font-weight: 800; }
+    .ampel-warn { color: var(--amber); font-weight: 900; }
+    .ampel-over { color: var(--danger); font-weight: 900; }
 
+    /* MONSTER STAGE + ELEMENT EFFECTS */
+    .stage {
+      position: relative; border-radius: 24px; min-height: 300px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      border: 3px solid #14532d; overflow: hidden; cursor: pointer; user-select: none;
+      box-shadow: inset 0 0 50px rgba(0,0,0,0.45), 0 12px 26px rgba(15,41,24,0.22);
+    }
+    .stage.forest { background: radial-gradient(circle at 50% 20%, #4ade80 0%, #166534 38%, #092616 88%); border-color: #14532d; }
+    .stage.moonlake { background: radial-gradient(circle at 50% 18%, #7dd3fc 0%, #0369a1 38%, #082032 88%); border-color: #0c4a6e; }
+    .stage.ember { background: radial-gradient(circle at 50% 22%, #fdba74 0%, #c2410c 38%, #2e0f07 88%); border-color: #7c2d12; }
+    .stage-floor {
+      position: absolute; bottom: -26px; width: 120%; height: 96px; border-radius: 50%;
+      background: rgba(0,0,0,0.28); border-top: 2px solid rgba(255,255,255,0.16);
+      pointer-events: none;
+    }
+    .monster-wrap { position: relative; z-index: 3; transition: transform 0.25s cubic-bezier(.2,1.5,.5,1); }
+    .monster-wrap.pet-anim { animation: petBounce 0.55s ease; }
+    @keyframes petBounce {
+      0% { transform: scale(1) rotate(0deg); }
+      25% { transform: scale(1.12, 0.92) rotate(-4deg); }
+      55% { transform: scale(0.96, 1.1) rotate(4deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    .monster-media {
+      width: 225px; height: 225px; object-fit: contain;
+      filter: drop-shadow(0 14px 16px rgba(0,0,0,0.5));
+      animation: breathe 3.4s ease-in-out infinite;
+    }
+    @keyframes breathe {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-7px) scale(1.02); }
+    }
+    .particles { position: absolute; inset: 0; pointer-events: none; z-index: 4; overflow: hidden; }
+    .particle { position: absolute; font-size: 1.2rem; opacity: 0.85; animation: floatUp linear infinite; }
+    @keyframes floatUp {
+      0% { transform: translateY(280px) scale(0.7) rotate(0deg); opacity: 0; }
+      20% { opacity: 0.9; }
+      85% { opacity: 0.8; }
+      100% { transform: translateY(-40px) scale(1.15) rotate(180deg); opacity: 0; }
+    }
+    .burst-particle { position: absolute; left: 50%; top: 50%; font-size: 1.4rem; pointer-events: none; animation: burst 0.75s ease-out forwards; }
+    @keyframes burst {
+      0% { transform: translate(-50%,-50%) scale(0.4); opacity: 1; }
+      100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.2); opacity: 0; }
+    }
+    .acc-overlay {
+      position: absolute; top: 4px; left: 50%; transform: translateX(-50%);
+      font-size: 2.1rem; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.45));
+      pointer-events: none; z-index: 5;
+    }
+    .mood-bar {
+      margin-top: 10px; padding: 10px 14px; border-radius: 14px;
+      background: var(--card-soft); border: 1.5px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-weight: 700; font-size: 0.92rem; color: var(--green-dark);
+    }
+
+    /* Monster Box Cards */
+    .mbox-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .mbox-card {
+      border: 2px solid var(--border); border-radius: 18px; padding: 12px;
+      background: #fbfffc; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px;
+    }
+    .mbox-card.active { border-color: #16a34a; background: #ecfdf5; box-shadow: 0 0 0 3px rgba(34,197,94,0.2); }
+    .mbox-thumb { width: 112px; height: 112px; object-fit: contain; }
+
+    /* KOCHBUCH */
+    .book-shell { background: #7c4d25; border-radius: 22px; padding: 10px; box-shadow: 0 14px 30px rgba(68, 38, 12, 0.25); border: 2px solid #5c3718; }
+    .book-spread {
+      background: var(--paper); border: 1.5px solid var(--paper-border); border-radius: 14px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      position: relative; overflow: hidden; min-height: 290px;
+    }
+    .book-spread::after {
+      content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 22px; transform: translateX(-50%);
+      background: linear-gradient(90deg, rgba(120,76,32,0) 0%, rgba(120,76,32,0.16) 50%, rgba(120,76,32,0) 100%);
+      pointer-events: none;
+    }
+    @media (max-width: 640px) { .book-spread::after { display: none; } }
+    .book-page { padding: 18px; transition: transform 0.32s ease, opacity 0.28s ease; }
+    .book-page.flip { animation: pageFlip 0.38s ease; }
+    @keyframes pageFlip {
+      0% { transform: rotateY(0deg) scale(1); opacity: 1; }
+      45% { transform: rotateY(-18deg) scale(0.97); opacity: 0.45; }
+      100% { transform: rotateY(0deg) scale(1); opacity: 1; }
+    }
+    .book-ribbon { display: inline-block; background: #dc2626; color: #fff; font-size: 0.72rem; font-weight: 800; padding: 3px 10px; border-radius: 0 0 8px 8px; margin-bottom: 8px; }
+
+    /* WAAGE */
+    .scale-device {
+      background: linear-gradient(145deg, #f8fafc, #e2e8f0); border: 3px solid #cbd5e1;
+      border-radius: 28px; padding: 20px; box-shadow: inset 0 2px 6px rgba(255,255,255,0.9), 0 12px 24px rgba(15,23,42,0.1); text-align: center;
+    }
+    .scale-screen {
+      background: linear-gradient(180deg, #0f172a, #1e293b); color: #4ade80; border-radius: 18px; padding: 16px;
+      border: 3px solid #334155; font-variant-numeric: tabular-nums; box-shadow: inset 0 0 18px rgba(0,0,0,0.6); margin-bottom: 14px;
+    }
+    .scale-big { font-size: 2.8rem; font-weight: 900; line-height: 1; letter-spacing: -0.03em; }
+    .scale-sub-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+    .scale-chip { background: rgba(255,255,255,0.08); border-radius: 10px; padding: 6px; color: #e2e8f0; font-size: 0.8rem; }
+
+    /* STORE */
+    .shop-front { background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%); border: 2.5px solid #b45309; border-radius: 22px; overflow: hidden; box-shadow: var(--shadow); }
+    .shop-awning { height: 22px; background: repeating-linear-gradient(90deg, #16a34a 0px, #16a34a 24px, #ffffff 24px, #ffffff 48px); border-bottom: 2px solid #14532d; }
+    .shop-shelf { padding: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 12px; }
+    .shop-item { background: #ffffff; border: 2px solid #d97706; border-radius: 16px; padding: 12px 10px; text-align: center; cursor: pointer; box-shadow: 0 4px 0 #b45309; transition: transform 0.1s ease; }
+    .shop-item:active { transform: translateY(3px); box-shadow: 0 1px 0 #b45309; }
+    .shop-icon { font-size: 2.1rem; margin-bottom: 4px; }
+    .shop-counter { background: linear-gradient(180deg, #92400e, #78350f); color: #fef3c7; padding: 10px 16px; font-weight: 800; font-size: 0.88rem; display: flex; justify-content: space-between; align-items: center; }
+
+    /* WRAPPED */
+    .wrapped-hero { background: linear-gradient(135deg, #064e3b 0%, #15803d 55%, #0f766e 100%); color: #fff; border-radius: 22px; padding: 20px; margin-bottom: 14px; box-shadow: 0 12px 28px rgba(6,78,59,0.28); }
+    .wrapped-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .wrapped-stat { border-radius: 18px; padding: 16px; color: #fff; box-shadow: 0 8px 18px rgba(15,41,24,0.14); }
+    .wrapped-stat .big { font-size: 2rem; font-weight: 900; line-height: 1.1; margin: 4px 0; }
+    .w-green { background: linear-gradient(135deg, #16a34a, #14532d); }
+    .w-blue { background: linear-gradient(135deg, #0284c7, #1e3a8a); }
+    .w-orange { background: linear-gradient(135deg, #ea580c, #9a3412); }
+    .w-purple { background: linear-gradient(135deg, #7c3aed, #4c1d95); }
+
+    /* Calendar */
     .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 8px; }
-    .cal-day {
-      position: relative; aspect-ratio: 1/1; border-radius: 10px; border: 1px solid var(--border);
-      background: #f8fcf9; padding: 5px; font-size: 0.82rem; font-weight: 700; cursor: pointer; overflow: hidden;
-    }
-    .cal-day.sport { background: #4ade80; color: #052e16; border-color: #16a34a; }
+    .cal-head { text-align: center; font-weight: 800; font-size: 0.78rem; color: var(--muted); }
+    .cal-day { position: relative; aspect-ratio: 1/1; border-radius: 10px; border: 1.5px solid var(--border); background: #f8fcf9; padding: 5px; font-size: 0.82rem; font-weight: 800; cursor: pointer; overflow: hidden; }
+    .cal-day.sport { background: #4ade80; color: #052e16; border-color: #15803d; }
     .cal-day.kreatin::before { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(to bottom right, transparent calc(50% - 1.5px), rgba(15,23,42,0.82) calc(50% - 1.5px), rgba(15,23,42,0.82) calc(50% + 1.5px), transparent calc(50% + 1.5px)); }
-    .cal-day.essen::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(to top right, transparent calc(50% - 1.5px), rgba(20,83,45,0.85) calc(50% - 1.5px), rgba(20,83,45,0.85) calc(50% + 1.5px), transparent calc(50% + 1.5px)); }
+    .cal-day.essen::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(to top right, transparent calc(50% - 1.5px), rgba(20,83,45,0.88) calc(50% - 1.5px), rgba(20,83,45,0.88) calc(50% + 1.5px), transparent calc(50% + 1.5px)); }
 
-    input, select, textarea { width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 11px; font-family: inherit; }
-    .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 9px; margin-bottom: 9px; }
-    .tag { font-size: 0.74rem; padding: 2px 8px; border-radius: 999px; background: var(--green-light); color: var(--green-dark); font-weight: 700; }
+    /* Macros & Stars */
+    .macro-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0; }
+    @media (max-width: 520px) { .macro-grid { grid-template-columns: repeat(2, 1fr); } }
+    .macro-box { background: var(--card-soft); border: 1.5px solid var(--border); border-radius: 14px; padding: 9px; text-align: center; }
+    .macro-val { font-size: 1.15rem; font-weight: 900; color: var(--green-dark); }
+    .stars { display: inline-flex; gap: 3px; font-size: 1.25rem; cursor: pointer; }
+    .star { color: #cbd5e1; transition: transform 0.1s ease; }
+    .star.on { color: #eab308; }
+
+    input, select, textarea { width: 100%; padding: 9px 11px; border: 1.5px solid var(--border); border-radius: 12px; font-family: inherit; font-size: 0.92rem; background: #fff; color: var(--ink); }
+    .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 8px; margin-bottom: 8px; }
     .subtabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
-    .subtab.active { background: var(--green); color: #fff; border-color: var(--green); }
-    .medal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
-    .medal { border: 1px solid var(--border); border-radius: 14px; padding: 12px; background: #f8fcf9; }
-    .medal.unlocked { background: #ecfdf5; border-color: #22c55e; }
+    .subtab.active { background: var(--green); color: #fff; border-color: #14532d; }
 
-    nav.bottom-nav {
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
-      background: #fff; border-top: 1px solid var(--border); display: flex; padding: 6px 8px; gap: 4px;
-    }
-    nav.bottom-nav button { flex: 1; border: none; background: transparent; padding: 9px 6px; border-radius: 12px; font-size: 0.82rem; }
-    nav.bottom-nav button.active { background: var(--green-light); color: var(--green-dark); font-weight: 800; }
-    .banner { background: #fef9c3; border: 1px solid #facc15; color: #713f12; padding: 10px 14px; border-radius: 14px; margin-bottom: 12px; display: none; justify-content: space-between; align-items: center; }
-    video { width: 100%; max-height: 240px; border-radius: 12px; background: #000; display: none; margin-bottom: 8px; }
+    nav.bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 40; background: rgba(255,255,255,0.97); border-top: 2px solid var(--border); display: flex; padding: 6px 8px; gap: 4px; }
+    nav.bottom-nav button { flex: 1; border: none; background: transparent; padding: 8px 4px; border-radius: 12px; font-size: 0.78rem; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+    nav.bottom-nav button.active { background: var(--green-light); color: var(--green-dark); font-weight: 900; }
+
+    .modal-bg { position: fixed; inset: 0; z-index: 90; background: rgba(15,41,24,0.55); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .modal-bg.open { display: flex; }
+    .modal { background: #fff; border: 2px solid var(--border); border-radius: 22px; padding: 20px; max-width: 380px; width: 100%; box-shadow: 0 20px 40px rgba(0,0,0,0.28); text-align: center; }
+    .banner { background: #fef9c3; border: 1.5px solid #facc15; color: #713f12; padding: 10px 14px; border-radius: 14px; margin-bottom: 12px; display: none; justify-content: space-between; align-items: center; }
+    video { width: 100%; max-height: 230px; border-radius: 14px; background: #000; display: none; margin-bottom: 8px; border: 2px solid var(--border); }
   </style>
 </head>
 <body>
   <header>
-    <div class="brand">🌿 Sprossly v2</div>
-    <div class="date-bar">
+    <div class="brand"><div class="brand-leaf">🌿</div>Sprossly</div>
+    <div class="date-bar row">
       <button id="prevDay">◀</button>
       <strong id="dateLabel"></strong>
       <button id="nextDay">▶</button>
       <button id="todayBtn">Heute</button>
     </div>
-    <div class="badges">
+    <div class="row">
       <span class="pill" id="xpBadge">0 XP · Lv. 1</span>
       <span class="pill" id="coinBadge">🪙 0</span>
     </div>
@@ -152,7 +297,7 @@
 
       <div class="grid">
         <div class="card">
-          <h3>Habits</h3>
+          <h3>Tägliche &amp; wöchentliche Habits</h3>
           <div id="habitList"></div>
           <div class="form-row" style="margin-top:10px;">
             <input id="newHabitName" placeholder="Neues Habit..." />
@@ -168,19 +313,20 @@
         <div>
           <div class="card">
             <div class="row" style="justify-content:space-between;">
-              <h3 style="margin:0;">Wochenübersicht (Bausteine)</h3>
+              <h3 style="margin:0;">Wochenübersicht</h3>
               <button id="toggleWidgetConfig">⚙️ Bausteine</button>
             </div>
-            <div id="widgetConfig" style="display:none; margin:8px 0; padding:8px; background:#f8fcf9; border-radius:12px;"></div>
+            <div id="widgetConfig" style="display:none; margin:8px 0; padding:10px; background:var(--card-soft); border-radius:12px;"></div>
             <div id="weekWidgets" style="margin-top:8px;"></div>
           </div>
 
           <div class="card">
-            <h3>Sparziel (min. 300 € / Monat)</h3>
+            <h3>Sparziel (ab 0 €, manuell)</h3>
             <div id="savingsText" class="muted"></div>
             <div class="form-row" style="margin-top:8px;">
-              <input type="number" id="extraSavings" placeholder="Extra €" min="1" />
-              <button class="primary" id="addSavingsBtn">+ Sparen</button>
+              <input type="number" id="savingsAmount" placeholder="Betrag €" min="1" />
+              <button class="primary" id="addSavingsBtn">+ Einzahlen</button>
+              <button id="subSavingsBtn">− Abziehen</button>
             </div>
           </div>
 
@@ -189,7 +335,7 @@
             <div class="order-box" id="orderBox">
               <div>
                 <strong id="orderCountLabel">0× heute</strong>
-                <div class="muted" id="orderYearLabel"></div>
+                <div class="tiny" id="orderYearLabel"></div>
               </div>
               <div class="row">
                 <button id="orderMinus">−</button>
@@ -204,58 +350,64 @@
     <!-- 2. MONSTER -->
     <section class="panel" id="panel-monster">
       <div class="subtabs">
-        <button class="subtab active" data-msub="stage">Bühne & Interaktion</button>
-        <button class="subtab" data-msub="box">Monster-Box & Lager</button>
-        <button class="subtab" data-msub="wardrobe">Skins & Settings</button>
-        <button class="subtab" data-msub="legacy">Orden & Endstufe</button>
+        <button class="subtab active" data-msub="stage">Bühne</button>
+        <button class="subtab" data-msub="box">Monster-Box</button>
+        <button class="subtab" data-msub="wardrobe">Garderobe &amp; Setting</button>
+        <button class="subtab" data-msub="legacy">Orden &amp; Endstufe</button>
       </div>
 
       <div id="msub-stage" class="card">
-        <div class="row" style="justify-content:space-between;">
+        <div class="row" style="justify-content:space-between; margin-bottom:10px;">
           <div>
             <h2 id="monsterNameTitle" style="margin:0;"></h2>
             <div class="muted" id="monsterMeta"></div>
           </div>
           <div class="row">
             <button id="petBtn">✋ Streicheln</button>
-            <button class="primary" id="feedBtn">🍃 Füttern (15 🪙)</button>
+            <button class="primary" id="feedBtn">🍎 Füttern (15 🪙)</button>
           </div>
         </div>
-        <div class="stage forest" id="monsterStage" style="margin-top:12px;">
-          <div class="reaction" id="monsterReaction">Tippe zum Streicheln</div>
+
+        <div class="stage forest" id="monsterStage">
+          <div class="particles" id="stageParticles"></div>
+          <div class="stage-floor"></div>
           <div class="monster-wrap" id="monsterWrap">
-            <div class="acc-badge" id="accBadge">Kein Accessoire</div>
-            <svg class="monster-svg" id="monsterSvg" viewBox="0 0 200 200"></svg>
+            <div class="acc-overlay" id="accOverlay"></div>
+            <div id="monsterStageVisual"></div>
           </div>
         </div>
-        <div class="progress-wrap" style="margin-top:12px;"><div class="progress-bar" id="monsterXpBar"></div></div>
+
+        <div class="mood-bar">
+          <span id="monsterMoodText">Stimmung: Zufrieden</span>
+          <span class="tiny" id="monsterStagePill">Stufe 1 / 3</span>
+        </div>
+        <div class="progress-wrap" style="margin-top:10px;"><div class="progress-bar" id="monsterXpBar"></div></div>
+        <div class="tiny" style="text-align:center;">Streicheln gibt 0 XP &amp; 0 Münzen — nur Stimmung &amp; Animation.</div>
       </div>
 
       <div id="msub-box" class="card" style="display:none;">
-        <h3>Monster-Bibliothek & Lager</h3>
-        <div class="muted">Aktives Monster bekommt 100% XP, gelagerte Monster erhalten 25% Reserve-XP.</div>
-        <div id="monsterBoxList" style="margin-top:10px;"></div>
+        <h3>Monster-Bibliothek &amp; Lager-Box</h3>
+        <p class="muted">Drei eigenständige Evolutionslinien (Chamäleon-Pflanze, Axolotl-Wasser, Feuer-Drache). Dein aktives Monster erhält 100% Habit-XP, die Box erhält 25% Reserve-XP.</p>
+        <div class="mbox-grid" id="monsterBoxList"></div>
       </div>
 
       <div id="msub-wardrobe" class="card" style="display:none;">
-        <h3>Garderobe (An- & Ablegen) & Settings</h3>
-        <div class="muted" style="margin-bottom:8px;">Hintergrund / Setting:</div>
-        <div class="row" style="margin-bottom:12px;">
+        <h3>Settings / Hintergründe</h3>
+        <div class="row" style="margin-bottom:14px;">
           <button data-bg="forest" class="bgBtn">🌲 Waldlichtung</button>
           <button data-bg="moonlake" class="bgBtn">🌊 Mondsee</button>
           <button data-bg="ember" class="bgBtn">🔥 Vulkan-Pfad</button>
         </div>
+        <h3>Skins &amp; Accessoires (An- / Ablegen)</h3>
         <div id="wardrobeList"></div>
       </div>
 
       <div id="msub-legacy" class="card" style="display:none;">
-        <h3>Langfristiger Sinn: Orden & Endstufe</h3>
-        <div class="muted" style="margin-bottom:10px;">
-          Erreiche Stufe 3 (Waldwächter / Endform) und sammle Jahres-Orden. Über <strong>Prestige</strong> startest du ein neues Ei in deiner Box – Orden & Jahresrückblick bleiben dauerhaft erhalten.
-        </div>
-        <div class="medal-grid" id="medalGrid"></div>
-        <div style="margin-top:12px;">
-          <button class="primary" id="prestigeBtn">✨ Endstufe-Prestige (Neues Ei in Box)</button>
+        <h3>Endstufe, Orden &amp; Prestige</h3>
+        <p class="muted">Erreiche die finale Evolutionsstufe (Stufe 3 ab 300 Monster-XP) und sammle dauerhafte Orden. Mit Prestige startest du eine neue Generation, während deine Orden &amp; Wrapped-Werte bleiben.</p>
+        <div class="mbox-grid" id="medalGrid"></div>
+        <div style="margin-top:14px;">
+          <button class="primary" id="prestigeBtn">✨ Endstufen-Prestige starten</button>
         </div>
       </div>
     </section>
@@ -264,88 +416,163 @@
     <section class="panel" id="panel-calendar">
       <div class="card">
         <h2 id="calTitle">Kalender</h2>
-        <div class="muted">Grün = Sport · ＼ = Kreatin · ／ = Gesund essen</div>
+        <div class="muted">Grün = Sport · ＼ = Kreatin · ／ = Gesund essen (Tippen = Tag öffnen)</div>
         <div class="cal-grid" id="calGrid"></div>
       </div>
-      <div class="grid">
-        <div class="card"><h3>Sparen pro Monat</h3><canvas id="barChart"></canvas></div>
-        <div class="card"><h3>Basis vs. Extra</h3><canvas id="pieChart"></canvas></div>
+      <div class="card">
+        <h3>Monatliche Ersparnisse (€)</h3>
+        <div class="muted" style="margin-bottom:6px;">Startet bei 0 € — zeigt nur deine tatsächlichen Einzahlungen.</div>
+        <canvas id="savingsChart"></canvas>
       </div>
     </section>
 
     <!-- 4. KOCHBUCH -->
     <section class="panel" id="panel-cookbook">
-      <div class="card">
-        <h2>Meal-Prep-Kochbuch</h2>
-        <div class="form-row">
-          <input id="recTitle" placeholder="Titel" />
-          <input type="number" id="recRating" min="1" max="10" value="8" />
-          <input id="recCost" placeholder="Aufwand / Preis" />
+      <div class="book-shell">
+        <div class="book-spread">
+          <div class="book-page" id="bookLeftPage">
+            <div class="book-ribbon">REZEPTBUCH</div>
+            <h2 style="font-family:Georgia, serif;">Neues Rezept schreiben</h2>
+            <div class="form-row">
+              <input id="recTitle" placeholder="Gericht / Meal Prep" />
+              <input type="number" id="recRating" min="1" max="10" value="9" placeholder="1–10" />
+            </div>
+            <input id="recCost" placeholder="Aufwand / Preis (z. B. Einfach, ~5 €)" style="margin-bottom:8px;" />
+            <textarea id="recNotes" rows="3" placeholder="Zutaten, Notizen &amp; was nächstes Mal besser wird..."></textarea>
+            <button class="primary" id="addRecBtn" style="margin-top:8px;">✒️ Seite eintragen (+30 XP, +15 🪙)</button>
+          </div>
+          <div class="book-page" id="bookRightPage">
+            <div class="row" style="justify-content:space-between; margin-bottom:6px;">
+              <span class="book-ribbon" style="background:#15803d;">MEINE SEITEN</span>
+              <div class="row">
+                <button id="recPrevBtn">◀</button>
+                <span class="tiny" id="recPageCounter">0 / 0</span>
+                <button id="recNextBtn">▶</button>
+              </div>
+            </div>
+            <div id="recActiveView"></div>
+          </div>
         </div>
-        <textarea id="recNotes" rows="2" placeholder="Review & Notizen..."></textarea>
-        <button class="primary" id="addRecBtn" style="margin-top:8px;">+ Speichern (+30 XP, +15 🪙)</button>
       </div>
-      <div id="recList"></div>
     </section>
 
-    <!-- 5. MEHR (Store, Coin-Log, Kalorien+Kamera, Waage, Bücher, Wrapped, Backup) -->
+    <!-- 5. MEHR -->
     <section class="panel" id="panel-more">
       <div class="subtabs">
-        <button class="subtab active" data-xsub="store">Store & Coins</button>
-        <button class="subtab" data-xsub="calories">Kalorien & Scan</button>
+        <button class="subtab active" data-xsub="store">Store</button>
+        <button class="subtab" data-xsub="calories">Kalorien</button>
         <button class="subtab" data-xsub="weight">Waage</button>
         <button class="subtab" data-xsub="books">Bücher</button>
         <button class="subtab" data-xsub="wrapped">Wrapped</button>
-        <button class="subtab" data-xsub="backup">Erinnerungen & Backup</button>
+        <button class="subtab" data-xsub="backup">Backup</button>
       </div>
 
-      <div id="xsub-store" class="card">
-        <h3>Belohnungs- & Kosmetik-Store</h3>
-        <div id="storeList"></div>
-        <h3 style="margin-top:14px;">Coin-Verwendungsprotokoll</h3>
-        <div id="coinLogList" class="muted"></div>
+      <div id="xsub-store">
+        <div class="shop-front">
+          <div class="shop-awning"></div>
+          <div class="shop-shelf" id="shopShelf"></div>
+          <div class="shop-counter">
+            <span>🛍️ Sprossly Laden</span>
+            <span id="shopCoins">🪙 0</span>
+          </div>
+        </div>
+        <div class="card" style="margin-top:14px;">
+          <h3>Coin-Verwendungsprotokoll</h3>
+          <div id="coinLogList" class="muted"></div>
+        </div>
       </div>
 
       <div id="xsub-calories" class="card" style="display:none;">
-        <h3>Kalorien & Barcode-Kamera</h3>
-        <video id="camVideo" autoplay playsinline></video>
+        <div class="row" style="justify-content:space-between;">
+          <h2 style="margin:0;">Kalorien- &amp; Makro-Tracker</h2>
+          <span class="pill" id="calRemainPill">Noch 2350 kcal</span>
+        </div>
+        <div class="tiny" style="margin:4px 0 8px;">Richtwert bei 78 kg / 1,75 m: ca. 2.200–2.500 kcal (anpassbar).</div>
         <div class="form-row">
-          <input id="barcodeInput" placeholder="Barcode" />
-          <button id="toggleCamBtn">📷 Kamera</button>
+          <input type="number" id="calGoalInput" value="2350" placeholder="Tagesziel kcal" />
+          <input id="barcodeInput" placeholder="Barcode (Open Food Facts)" />
+          <button id="toggleCamBtn">📷 Kamera-Scan</button>
           <button id="lookupBtn">🔍 Suchen</button>
         </div>
+        <video id="camVideo" autoplay playsinline></video>
+        <div id="scannedPreview" class="tiny" style="margin-bottom:6px; color:var(--green-dark);"></div>
+
         <div class="form-row">
           <select id="mealSlot"><option>Morgens</option><option>Mittags</option><option>Abends</option><option>Snacks</option><option>Getränke</option></select>
-          <input id="foodName" placeholder="Lebensmittel" />
-          <input type="number" id="foodKcal" placeholder="kcal" />
-          <button class="primary" id="addFoodBtn">+ Loggen</button>
+          <input id="foodName" placeholder="Produkt / Gericht" />
+          <input type="number" id="foodAmount" value="100" min="1" placeholder="Menge" />
+          <select id="foodUnit"><option value="g">g</option><option value="ml">ml</option></select>
+        </div>
+        <div class="form-row">
+          <input type="number" id="foodKcal100" placeholder="kcal / 100g" />
+          <input type="number" id="foodP100" placeholder="Eiweiß / 100g" />
+          <input type="number" id="foodC100" placeholder="Kohlenh. / 100g" />
+          <input type="number" id="foodF100" placeholder="Fett / 100g" />
+          <button class="primary" id="addFoodBtn">+ Eintragen</button>
+        </div>
+
+        <div class="progress-wrap"><div class="progress-bar" id="calBar"></div></div>
+        <div class="macro-grid">
+          <div class="macro-box"><div class="tiny">Eiweiß</div><div class="macro-val" id="mProt">0 g</div></div>
+          <div class="macro-box"><div class="tiny">Kohlenhydrate</div><div class="macro-val" id="mCarb">0 g</div></div>
+          <div class="macro-box"><div class="tiny">Fett</div><div class="macro-val" id="mFat">0 g</div></div>
+          <div class="macro-box"><div class="tiny">Ballaststoffe</div><div class="macro-val" id="mFib">0 g</div></div>
         </div>
         <div id="foodList"></div>
       </div>
 
       <div id="xsub-weight" class="card" style="display:none;">
-        <h3>Smarte Waage</h3>
-        <div class="form-row">
-          <input type="number" step="0.1" id="wKg" placeholder="kg" />
-          <input type="number" step="0.1" id="wBmi" placeholder="BMI" />
-          <input type="number" step="0.1" id="wFat" placeholder="Körperfett %" />
-          <button class="primary" id="addWeightBtn">Speichern</button>
+        <div class="scale-device">
+          <div class="scale-screen">
+            <div class="tiny" style="color:#94a3b8;">AKTUELLES GEWICHT</div>
+            <div class="scale-big" id="scaleWeightDisp">78.0 kg</div>
+            <div class="scale-sub-grid">
+              <div class="scale-chip">BMI<br><strong id="scaleBmiDisp">—</strong></div>
+              <div class="scale-chip">Körperfett<br><strong id="scaleFatDisp">—</strong></div>
+              <div class="scale-chip">Ziel<br><strong id="scaleGoalDisp">78.0 kg</strong></div>
+            </div>
+          </div>
+          <div class="form-row">
+            <input type="number" step="0.1" id="wKg" placeholder="kg (z. B. 77.6)" />
+            <input type="number" step="0.1" id="wBmi" placeholder="BMI" />
+            <input type="number" step="0.1" id="wFat" placeholder="Fett %" />
+            <input type="number" step="0.1" id="wGoal" placeholder="Ziel kg" />
+            <button class="primary" id="addWeightBtn">Wiegen</button>
+          </div>
         </div>
-        <canvas id="weightChart"></canvas>
+        <div style="margin-top:14px;"><canvas id="weightChart"></canvas></div>
       </div>
 
       <div id="xsub-books" class="card" style="display:none;">
-        <h3>Lese-Tracker (4 Bücher / Jahr)</h3>
+        <h2>Bücher-Regal</h2>
+        <div class="form-row">
+          <input id="bookTitleInput" placeholder="Buchtitel..." />
+          <input type="number" id="bookPagesInput" placeholder="Seiten" value="300" min="1" />
+          <button class="primary" id="addBookBtn">+ Buch hinzufügen</button>
+        </div>
         <div id="bookList"></div>
       </div>
 
-      <div id="xsub-wrapped" class="card" style="display:none;">
-        <h3>Sprossly Wrapped</h3>
-        <div id="wrappedBox"></div>
+      <div id="xsub-wrapped" style="display:none;">
+        <div class="wrapped-hero">
+          <div class="tiny" style="color:#bbf7d0;">SPROSSLY JAHRESRÜCKBLICK</div>
+          <h2 style="color:#fff; font-size:1.7rem; margin:4px 0;">Dein Jahr in echten Zahlen</h2>
+          <div id="wrappedHeroText" style="opacity:0.92; font-size:0.95rem;"></div>
+        </div>
+        <div class="wrapped-grid" id="wrappedStats"></div>
+        <div class="grid">
+          <div class="card"><h3>Monats-Verlauf (Sport &amp; Gesund)</h3><canvas id="wrappedBarChart"></canvas></div>
+          <div class="card"><h3>Habit-Balance</h3><canvas id="wrappedDonutChart"></canvas></div>
+        </div>
+        <div class="card">
+          <h3>Deine Highlights</h3>
+          <div id="wrappedHighlights"></div>
+        </div>
       </div>
 
       <div id="xsub-backup" class="card" style="display:none;">
-        <h3>Erinnerungen & Backup</h3>
+        <h2>Erinnerungen &amp; Backup</h2>
+        <p class="muted">Lokale Speicherung (`localStorage`). Vor einem APK-Update kurz ein JSON-Backup exportieren.</p>
         <div class="row">
           <button class="primary" id="notifBtn">🔔 Benachrichtigungen</button>
           <button id="smartBtn">Test: 20:00 Smart-Check</button>
@@ -356,56 +583,68 @@
     </section>
   </main>
 
+  <div class="modal-bg" id="shopModal">
+    <div class="modal">
+      <div id="modalIcon" style="font-size:3rem; margin-bottom:6px;"></div>
+      <h3 id="modalTitle"></h3>
+      <p class="muted" id="modalDesc"></p>
+      <div class="row" style="justify-content:center; margin-top:14px;">
+        <button id="modalClose">Schließen</button>
+        <button class="primary" id="modalBuyBtn">Kaufen</button>
+      </div>
+    </div>
+  </div>
+
   <nav class="bottom-nav">
-    <button class="active" data-panel="today">🏠 Heute</button>
-    <button data-panel="monster">🐾 Monster</button>
-    <button data-panel="calendar">📅 Kalender</button>
-    <button data-panel="cookbook">📖 Kochbuch</button>
-    <button data-panel="more">⚙️ Mehr</button>
+    <button class="active" data-panel="today"><span>🏠</span>Heute</button>
+    <button data-panel="monster"><span>🐾</span>Monster</button>
+    <button data-panel="calendar"><span>📅</span>Kalender</button>
+    <button data-panel="cookbook"><span>📖</span>Kochbuch</button>
+    <button data-panel="more"><span>⚙️</span>Mehr</button>
   </nav>
 
   <script>
-    const KEY = "sprossly_v2_state";
+    const KEY = "sprossly_v3_state";
     const todayISO = () => {
       const d = new Date();
       return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
     };
+
     const STORE_ITEMS = [
-      { id: "shisha_joker", name: "+1 Extra Shisha-Kopf Joker", cost: 80, kind: "consumable" },
-      { id: "cheat_pass", name: "Cheat-Meal-Pass", cost: 120, kind: "consumable" },
-      { id: "xp_boost", name: "Doppel-XP-Tag", cost: 100, kind: "consumable" },
-      { id: "skin_crown", name: "Accessoire: Blattkrone", cost: 140, kind: "equip" },
-      { id: "skin_scarf", name: "Accessoire: Wald-Schal", cost: 110, kind: "equip" },
-      { id: "bg_moonlake", name: "Setting: Mondsee", cost: 160, kind: "bg" },
-      { id: "bg_ember", name: "Setting: Vulkan-Pfad", cost: 160, kind: "bg" }
+      { id: "shisha_joker", icon: "🎟️", name: "Shisha-Joker", cost: 80, kind: "consumable", desc: "Erhöht dein wöchentliches Shisha-Limit dauerhaft um +1 Joker-Kopf." },
+      { id: "cheat_pass", icon: "🍔", name: "Cheat-Pass", cost: 120, kind: "consumable", desc: "Einmalig Essen bestellen mit gutem Gewissen." },
+      { id: "xp_boost", icon: "⚡", name: "Doppel-XP", cost: 100, kind: "consumable", desc: "Aktiviert +1 Tag doppelte XP auf abgeschlossene Habits." },
+      { id: "acc_crown", icon: "👑", name: "Krone", cost: 150, kind: "equip", desc: "Königliches Accessoire, jederzeit in der Garderobe an- und ablegbar." },
+      { id: "acc_leaf", icon: "🌺", name: "Waldblüte", cost: 110, kind: "equip", desc: "Seltene leuchtende Blüte für den Kopf deines Monsters." },
+      { id: "acc_shade", icon: "🕶️", name: "Sonnenbrille", cost: 130, kind: "equip", desc: "Lässiger Look für heiße Tage und Strand-Vibes." },
+      { id: "bg_moonlake", icon: "🌊", name: "Mondsee", cost: 160, kind: "bg", desc: "Schaltet das blaue Mondsee-Setting auf der Bühne frei." },
+      { id: "bg_ember", icon: "🌋", name: "Vulkan-Pfad", cost: 160, kind: "bg", desc: "Schaltet das glühende Vulkan-Setting auf der Bühne frei." }
     ];
 
     const defaultState = () => ({
-      currentDate: todayISO(), xp: 0, coins: 120, prestiges: 0,
+      currentDate: todayISO(),
+      xp: 0, coins: 120, prestiges: 0,
       shishaJoker: 0, cheatPasses: 0, xpBoostDays: 0,
+      calorieGoal: 2350, weightGoal: 78,
       bg: "forest", owned: ["forest"], equippedAcc: null,
-      lastPetAt: 0,
+      moodOverride: null,
+      recIndex: 0,
       monsters: [
-        { id: "sprossly", name: "Sprossly", element: "Pflanze", xp: 0, inBox: false, color: "#4ade80", stroke: "#14532d" },
-        { id: "aquarin", name: "Aquarin", element: "Wasser", xp: 0, inBox: true, color: "#38bdf8", stroke: "#0c4a6e" },
-        { id: "flammor", name: "Flammor", element: "Feuer", xp: 0, inBox: true, color: "#fb923c", stroke: "#7c2d12" }
+        { id: "flora", name: "Knospi", species: "Chamäleon-Pflanze", element: "plant", xp: 0, inBox: false },
+        { id: "aqua", name: "Axoli", species: "Axolotl-Wasser", element: "water", xp: 0, inBox: true },
+        { id: "ignis", name: "Vulka", species: "Feuer-Drache", element: "fire", xp: 0, inBox: true }
       ],
-      activeMonsterId: "sprossly",
+      activeMonsterId: "flora",
       habits: [
         { id: "sport", name: "Sport (3×/Woche)", freq: "weekly", xp: 25, coins: 10 },
         { id: "kreatin", name: "Kreatin nehmen", freq: "daily", xp: 15, coins: 5 },
         { id: "essen", name: "Gesund essen", freq: "daily", xp: 20, coins: 8 },
         { id: "shisha", name: "Shisha-Kopf (Limit 6/Woche)", freq: "weekly", xp: 5, coins: 0 },
-        { id: "mealprep", name: "Meal Prep / Rezept", freq: "biweekly", xp: 35, coins: 20 }
+        { id: "mealprep", name: "Meal Prep / Neues Rezept", freq: "biweekly", xp: 35, coins: 20 }
       ],
       widgets: { sport: true, shisha: true, essen: true, kreatin: true, order: true, savings: true },
-      logs: {}, extraSavings: {}, recipes: [], weights: [], coinLog: [],
-      books: [
-        { title: "Buch 1 (Q1)", total: 300, cur: 0, done: false },
-        { title: "Buch 2 (Q2)", total: 300, cur: 0, done: false },
-        { title: "Buch 3 (Q3)", total: 300, cur: 0, done: false },
-        { title: "Buch 4 (Q4)", total: 300, cur: 0, done: false }
-      ]
+      logs: {}, savingsByMonth: {}, recipes: [], weights: [], coinLog: [],
+      books: []
     });
 
     let state = (() => {
@@ -431,34 +670,63 @@
     };
     const grantXp = (pts, coins=0) => {
       const mult = state.xpBoostDays > 0 ? 2 : 1;
-      const gained = pts * mult;
-      state.xp += gained; state.coins += coins;
-      state.monsters.forEach(m => m.xp += (m.id === state.activeMonsterId ? gained : Math.round(gained * 0.25)));
+      const g = pts * mult;
+      state.xp += g; state.coins += coins;
+      state.monsters.forEach(m => m.xp += (m.id === state.activeMonsterId ? g : Math.round(g * 0.25)));
     };
     const logCoin = (label, cost) => {
       state.coins -= cost;
       state.coinLog.unshift({ date: todayISO(), label, cost });
-      state.coinLog = state.coinLog.slice(0, 40);
+      state.coinLog = state.coinLog.slice(0, 50);
     };
 
-    function drawMonsterSvg(m) {
-      const stage = Math.min(3, Math.floor(m.xp / 150) + 1);
-      const crest = stage >= 2 ? `<path d="M100 58 C88 20, 118 12, 130 34 C116 45, 110 54, 100 58 Z" fill="${m.color}" stroke="${m.stroke}" stroke-width="4"/>` : "";
-      const aura = stage >= 3 ? `<circle cx="100" cy="112" r="76" fill="none" stroke="#fde047" stroke-width="3" stroke-dasharray="8 8" opacity="0.8"/>` : "";
-      document.getElementById("monsterSvg").innerHTML = `
-        ${aura}
-        <ellipse cx="100" cy="178" rx="56" ry="11" fill="rgba(0,0,0,0.45)"/>
-        <path d="M56 64 C28 32, 20 60, 50 86 Z" fill="${m.color}" stroke="${m.stroke}" stroke-width="4.5"/>
-        <path d="M144 64 C172 32, 180 60, 150 86 Z" fill="${m.color}" stroke="${m.stroke}" stroke-width="4.5"/>
-        ${crest}
-        <ellipse cx="100" cy="116" rx="58" ry="53" fill="${m.color}" stroke="${m.stroke}" stroke-width="5"/>
-        <ellipse cx="100" cy="130" rx="34" ry="27" fill="rgba(255,255,255,0.45)" stroke="${m.stroke}" stroke-width="2.5"/>
-        <circle cx="77" cy="103" r="11" fill="#0f2918"/><circle cx="123" cy="103" r="11" fill="#0f2918"/>
-        <circle cx="73" cy="99" r="4.5" fill="#fff"/><circle cx="119" cy="99" r="4.5" fill="#fff"/>
-        <path d="M84 123 Q100 136 116 123" fill="none" stroke="${m.stroke}" stroke-width="4" stroke-linecap="round"/>
-        <ellipse cx="66" cy="164" rx="17" ry="10" fill="${m.color}" stroke="${m.stroke}" stroke-width="4"/>
-        <ellipse cx="134" cy="164" rx="17" ry="10" fill="${m.color}" stroke="${m.stroke}" stroke-width="4"/>
-      `;
+    const getMonsterStage = (xp) => Math.min(3, Math.floor(Number(xp || 0) / 150) + 1);
+    const getMonsterAssetPath = (element, xp) => `assets/monsters/${element}-stage-${getMonsterStage(xp)}.png`;
+
+    function getMonsterFallbackSvg(element, xp, cls) {
+      const st = getMonsterStage(xp);
+      const fill = element === "plant" ? "#22c55e" : (element === "water" ? "#38bdf8" : "#f97316");
+      const stroke = element === "plant" ? "#14532d" : (element === "water" ? "#0c4a6e" : "#7c2d12");
+      return `<svg class="${cls}" viewBox="0 0 220 220">
+        <ellipse cx="110" cy="192" rx="56" ry="11" fill="rgba(0,0,0,0.35)"/>
+        <circle cx="110" cy="116" r="${46 + st * 4}" fill="${fill}" stroke="${stroke}" stroke-width="6"/>
+        <circle cx="92" cy="108" r="9" fill="#0f172a"/><circle cx="128" cy="108" r="9" fill="#0f172a"/>
+        <circle cx="90" cy="105" r="3.5" fill="#fff"/><circle cx="126" cy="105" r="3.5" fill="#fff"/>
+        <path d="M94 134 Q110 146 126 134" fill="none" stroke="${stroke}" stroke-width="4" stroke-linecap="round"/>
+      </svg>`;
+    }
+
+    function renderMonsterVisual(targetEl, element, xp, alt, cls) {
+      const src = getMonsterAssetPath(element, xp);
+      const fallback = getMonsterFallbackSvg(element, xp, cls).replace(/"/g, "&quot;");
+      targetEl.innerHTML = `<img class="${cls}" src="${src}" alt="${alt}" onerror="this.outerHTML=&quot;${fallback}&quot;;" />`;
+    }
+
+    function renderParticles(element) {
+      const box = document.getElementById("stageParticles");
+      const sym = element === "plant" ? ["🍃","✨","🌿"] : (element === "water" ? ["🫧","💧","✨"] : ["🔥","✨","⚡"]);
+      box.innerHTML = Array.from({length: 10}, (_, i) => {
+        const s = sym[i % sym.length];
+        const left = 6 + (i * 9.5) % 88;
+        const dur = 3.5 + (i % 4) * 1.1;
+        const del = (i * 0.45);
+        return `<span class="particle" style="left:${left}%; animation-duration:${dur}s; animation-delay:-${del}s;">${s}</span>`;
+      }).join("");
+    }
+
+    function spawnBurst(element) {
+      const box = document.getElementById("stageParticles");
+      const sym = element === "plant" ? "🍃" : (element === "water" ? "💧" : "🔥");
+      for (let i = 0; i < 6; i++) {
+        const sp = document.createElement("span");
+        sp.className = "burst-particle";
+        sp.textContent = sym;
+        const ang = (Math.PI * 2 * i) / 6;
+        sp.style.setProperty("--dx", `${Math.cos(ang) * 75}px`);
+        sp.style.setProperty("--dy", `${Math.sin(ang) * 65 - 20}px`);
+        box.appendChild(sp);
+        setTimeout(() => sp.remove(), 800);
+      }
     }
 
     let charts = {};
@@ -474,111 +742,126 @@
       document.getElementById("dateLabel").textContent = state.currentDate;
       document.getElementById("xpBadge").textContent = `${state.xp} XP · Lv. ${lv}`;
       document.getElementById("coinBadge").textContent = `🪙 ${state.coins}`;
+      document.getElementById("shopCoins").textContent = `🪙 ${state.coins}`;
 
       const log = dayLog(state.currentDate);
+      const foods = log.foods || [];
+      const kcalSum = Math.round(foods.reduce((s,f) => s + Number(f.kcal||0), 0));
+      const calGoal = Number(state.calorieGoal || 2350);
+
       const daily = state.habits.filter(h => h.freq === "daily");
       const open = daily.filter(h => !log.habitIds.includes(h.id));
       const pct = daily.length ? Math.round(((daily.length - open.length) / daily.length) * 100) : 100;
       document.getElementById("openSummary").textContent = `${open.length} tägliche Habits offen (${pct}%)`;
       document.getElementById("openProgressBar").style.width = `${pct}%`;
 
-      // Week counts & Sport hint
       const wk = weekDates(state.currentDate);
-      let sportWk = 0, shishaWk = 0, essenWk = 0, kreatinWk = 0, orderWk = 0;
+      let sportWk=0, shishaWk=0, essenWk=0, kreatinWk=0, orderWk=0;
       wk.forEach(d => {
         const l = state.logs[d]; if (!l) return;
         if (l.habitIds.includes("sport")) sportWk++;
         if (l.habitIds.includes("shisha")) shishaWk++;
         if (l.habitIds.includes("essen")) essenWk++;
         if (l.habitIds.includes("kreatin")) kreatinWk++;
-        orderWk += Number(l.foodOrdered || 0);
+        orderWk += Number(l.foodOrdered||0);
       });
       const sportLeft = Math.max(0, 3 - sportWk);
-      document.getElementById("sportHintPill").textContent = sportLeft ? `Sport: noch ${sportLeft}/3 diese Woche` : "Sport: Wochenziel ✅";
+      document.getElementById("sportHintPill").textContent = sportLeft ? `Sport: noch ${sportLeft}/3 offen` : "Sport: 3/3 ✅";
 
-      // Habits
       const hl = document.getElementById("habitList"); hl.innerHTML = "";
       state.habits.forEach(h => {
         const checked = log.habitIds.includes(h.id);
-        const div = document.createElement("div"); div.className = "habit-row";
-        div.innerHTML = `<label class="row" style="flex:1;cursor:pointer;"><input type="checkbox" ${checked?"checked":""}/><div><strong>${h.name}</strong> <span class="tag">${h.freq}</span></div></label><button class="danger">🗑️</button>`;
-        div.querySelector("input").onchange = (e) => {
+        const subLine = h.id === "essen"
+          ? `<div class="tiny" style="color:var(--green-dark);">${kcalSum}/${calGoal} kcal</div>`
+          : `<div class="tiny"><span class="tag">${h.freq}</span> +${h.xp} XP · +${h.coins} 🪙</div>`;
+        const row = document.createElement("div");
+        row.className = `habit-row ${checked ? "done" : ""}`;
+        row.innerHTML = `<label class="row" style="flex:1;cursor:pointer;"><input class="habit-check" type="checkbox" ${checked?"checked":""}/><div><strong>${h.name}</strong>${subLine}</div></label><button class="danger" style="padding:5px 9px;">✕</button>`;
+        row.querySelector("input").onchange = (e) => {
           if (e.target.checked && !log.habitIds.includes(h.id)) { log.habitIds.push(h.id); grantXp(h.xp, h.coins); }
           else if (!e.target.checked && log.habitIds.includes(h.id)) { log.habitIds = log.habitIds.filter(x=>x!==h.id); state.xp = Math.max(0, state.xp-h.xp); }
           save();
         };
-        div.querySelector("button").onclick = () => { state.habits = state.habits.filter(x=>x.id!==h.id); save(); };
-        hl.appendChild(div);
+        row.querySelector("button").onclick = () => { state.habits = state.habits.filter(x=>x.id!==h.id); save(); };
+        hl.appendChild(row);
       });
 
-      // Widgets config & render
-      const wc = document.getElementById("widgetConfig");
       const wLabels = { sport:"Sport", shisha:"Shisha-Ampel", essen:"Gesund essen", kreatin:"Kreatin", order:"Essen bestellt", savings:"Sparen" };
-      wc.innerHTML = Object.keys(wLabels).map(k => `<label style="margin-right:10px;"><input type="checkbox" ${state.widgets[k]?"checked":""} onchange="toggleWidget('${k}',this.checked)"/> ${wLabels[k]}</label>`).join("");
+      document.getElementById("widgetConfig").innerHTML = Object.keys(wLabels).map(k => `<label style="margin-right:10px; font-size:0.85rem;"><input type="checkbox" ${state.widgets[k]?"checked":""} onchange="toggleWidget('${k}',this.checked)"/> ${wLabels[k]}</label>`).join("");
       const shishaLimit = 6 + state.shishaJoker;
       const shishaCls = shishaWk > shishaLimit ? "ampel-over" : (shishaWk === shishaLimit ? "ampel-warn" : "ampel-ok");
       const ym = state.currentDate.slice(0,7);
-      const extra = Number(state.extraSavings[ym] || 0);
+      const savedMonth = Number(state.savingsByMonth[ym] || 0);
+      const savedYear = Object.values(state.savingsByMonth).reduce((a,b)=>a+Number(b||0),0);
       const wMap = {
         sport: `🏋️ Sport: <strong>${sportWk}/3</strong>`,
         shisha: `💨 Shisha: <span class="${shishaCls}">${shishaWk}/${shishaLimit}</span> (Joker: ${state.shishaJoker})`,
         essen: `🥗 Gesund essen: <strong>${essenWk} Tage</strong>`,
         kreatin: `💊 Kreatin: <strong>${kreatinWk} Tage</strong>`,
         order: `🍔 Essen bestellt (Woche): <strong>${orderWk}×</strong>`,
-        savings: `💰 Sparen (Monat): <strong>${300+extra} €</strong>`
+        savings: `💰 Gespart (${ym}): <strong>${savedMonth} €</strong>`
       };
       document.getElementById("weekWidgets").innerHTML = Object.keys(wMap).filter(k=>state.widgets[k]).map(k=>`<div class="habit-row">${wMap[k]}</div>`).join("");
-      document.getElementById("savingsText").textContent = `300 € Dauerauftrag + ${extra} € Extra = ${300+extra} €`;
+      document.getElementById("savingsText").textContent = `Diesen Monat: ${savedMonth} € · Gesamtjahr: ${savedYear} €`;
 
-      // Order +/-
       const orderYear = Object.values(state.logs).reduce((s,l)=>s+Number(l.foodOrdered||0),0);
       document.getElementById("orderCountLabel").textContent = `${log.foodOrdered}× an diesem Tag`;
-      document.getElementById("orderYearLabel").textContent = `Gesamt im Jahr: ${orderYear}× (Cheat-Pässe: ${state.cheatPasses})`;
-      document.getElementById("orderBox").classList.toggle("active-order", log.foodOrdered > 0);
+      document.getElementById("orderYearLabel").textContent = `Jahr gesamt: ${orderYear}× · Cheat-Pässe: ${state.cheatPasses}`;
+      document.getElementById("orderBox").classList.toggle("has-order", log.foodOrdered > 0);
 
-      // Monster stage
       const activeM = state.monsters.find(m=>m.id===state.activeMonsterId) || state.monsters[0];
-      const mStage = Math.min(3, Math.floor(activeM.xp/150)+1);
-      const stageNames = ["Sprossling", "Knospenhüter", "Waldwächter (Endstufe)"];
-      document.getElementById("monsterNameTitle").textContent = `${activeM.name} (${activeM.element}) — ${stageNames[mStage-1]}`;
+      const mStage = getMonsterStage(activeM.xp);
+      document.getElementById("monsterNameTitle").textContent = `${activeM.name} — ${activeM.species}`;
       document.getElementById("monsterMeta").textContent = `Monster-XP: ${activeM.xp} · Prestige: ${state.prestiges} · Doppel-XP-Tage: ${state.xpBoostDays}`;
-      document.getElementById("monsterXpBar").style.width = `${(activeM.xp % 150)/150*100}%`;
+      document.getElementById("monsterStagePill").textContent = `Stufe ${mStage} / 3`;
+      document.getElementById("monsterXpBar").style.width = `${Math.min(100, (activeM.xp % 150) / 150 * 100)}%`;
       document.getElementById("monsterStage").className = `stage ${state.bg}`;
-      document.getElementById("accBadge").textContent = state.equippedAcc ? `✨ ${state.equippedAcc}` : "Kein Accessoire";
-      drawMonsterSvg(activeM);
+      renderMonsterVisual(document.getElementById("monsterStageVisual"), activeM.element, activeM.xp, activeM.name, "monster-media");
+      document.getElementById("accOverlay").textContent = state.equippedAcc || "";
+      renderParticles(activeM.element);
 
-      // Monster Box
-      document.getElementById("monsterBoxList").innerHTML = state.monsters.map(m => `
-        <div class="habit-row">
-          <div><strong>${m.name}</strong> <span class="tag">${m.element}</span> · ${m.xp} XP · ${m.id===state.activeMonsterId?"Aktiv":(m.inBox?"In Lager-Box":"Bereit")}</div>
-          <div class="row">
-            ${m.id!==state.activeMonsterId?`<button class="primary" onclick="setActiveMonster('${m.id}')">Aktivieren</button>`:""}
-            ${m.id!==state.activeMonsterId?`<button onclick="toggleBox('${m.id}')">${m.inBox?"Aus Box holen":"In Box legen"}</button>`:""}
-          </div>
-        </div>
-      `).join("");
+      const moodAuto = !log.habitIds.includes("kreatin") ? "💧 Etwas durstig — hast du Kreatin & Wasser?"
+        : (!log.habitIds.includes("sport") && sportLeft > 0) ? "💪 Hat Lust auf Training!"
+        : (kcalSum < calGoal * 0.4) ? "🍽️ Knurrender Magen — Zeit für gutes Essen!"
+        : "😊 Rundum zufrieden und voller Energie!";
+      document.getElementById("monsterMoodText").textContent = `Stimmung: ${state.moodOverride || moodAuto}`;
 
-      // Wardrobe
-      const accs = ["Accessoire: Blattkrone", "Accessoire: Wald-Schal"];
+      const boxEl = document.getElementById("monsterBoxList");
+      boxEl.innerHTML = "";
+      state.monsters.forEach(m => {
+        const isAct = m.id === state.activeMonsterId;
+        const card = document.createElement("div");
+        card.className = `mbox-card ${isAct ? "active" : ""}`;
+        const thumbWrap = document.createElement("div");
+        renderMonsterVisual(thumbWrap, m.element, m.xp, m.name, "mbox-thumb");
+        card.appendChild(thumbWrap);
+        card.insertAdjacentHTML("beforeend", `
+          <strong>${m.name}</strong>
+          <div class="tiny">${m.species} · Stufe ${getMonsterStage(m.xp)} · ${m.xp} XP</div>
+          ${isAct ? `<span class="tag">Aktiv</span>` : `<button class="primary" style="padding:5px 10px;" onclick="setActiveMonster('${m.id}')">Wechseln</button>`}
+        `);
+        boxEl.appendChild(card);
+      });
+
+      const accs = STORE_ITEMS.filter(i => i.kind === "equip");
       document.getElementById("wardrobeList").innerHTML = accs.map(a => {
-        const own = state.owned.includes(a);
-        const eq = state.equippedAcc === a;
-        return `<div class="habit-row"><span>${a}</span>${own?`<button onclick="toggleEquip('${a}')">${eq?"Ablegen":"Anlegen"}</button>`:`<span class="muted">Im Store kaufbar</span>`}</div>`;
+        const own = state.owned.includes(a.id);
+        const eq = state.equippedAcc === a.icon;
+        return `<div class="habit-row"><span>${a.icon} <strong>${a.name}</strong></span>${own?`<button onclick="toggleEquip('${a.icon}')">${eq?"Ablegen":"Anlegen"}</button>`:`<span class="tiny">Im Store</span>`}</div>`;
       }).join("");
 
-      // Medals
       const medals = [
-        { name: "Endstufe erreicht", ok: mStage >= 3 || state.prestiges > 0 },
-        { name: "Spar-Meister", ok: (3600 + Object.values(state.extraSavings).reduce((a,b)=>a+Number(b),0)) >= 3900 },
-        { name: "Bücherfreund", ok: state.books.some(b=>b.done) },
-        { name: "Prestige-Legende", ok: state.prestiges >= 1 }
+        { icon:"🏆", name:"Endstufe erreicht", ok: state.monsters.some(m=>m.xp>=300) || state.prestiges>0 },
+        { icon:"💰", name:"Spar-Starter (500 €)", ok: savedYear >= 500 },
+        { icon:"📚", name:"Bücherfreund", ok: state.books.some(b=>b.done) },
+        { icon:"✨", name:"Prestige-Held", ok: state.prestiges >= 1 }
       ];
-      document.getElementById("medalGrid").innerHTML = medals.map(m => `<div class="medal ${m.ok?"unlocked":""}"><strong>${m.ok?"🏅":"🔒"} ${m.name}</strong></div>`).join("");
+      document.getElementById("medalGrid").innerHTML = medals.map(m => `<div class="mbox-card ${m.ok?"active":""}"><div style="font-size:1.8rem;">${m.ok?m.icon:"🔒"}</div><strong>${m.name}</strong></div>`).join("");
 
-      // Calendar
       const y = Number(state.currentDate.slice(0,4)), mo = Number(state.currentDate.slice(5,7));
       document.getElementById("calTitle").textContent = `Kalender ${y}-${String(mo).padStart(2,"0")}`;
-      const cg = document.getElementById("calGrid"); cg.innerHTML = "";
+      const cg = document.getElementById("calGrid");
+      cg.innerHTML = ["Mo","Di","Mi","Do","Fr","Sa","So"].map(x=>`<div class="cal-head">${x}</div>`).join("");
       const first = (new Date(y, mo-1, 1).getDay()+6)%7, days = new Date(y, mo, 0).getDate();
       for(let i=0;i<first;i++) cg.innerHTML += `<div></div>`;
       for(let d=1;d<=days;d++){
@@ -591,51 +874,138 @@
         cg.appendChild(el);
       }
 
-      // Charts
       const months = Array.from({length:12},(_,i)=>`${y}-${String(i+1).padStart(2,"0")}`);
-      const vals = months.map(m=>300+Number(state.extraSavings[m]||0));
-      const extraSum = months.reduce((a,m)=>a+Number(state.extraSavings[m]||0),0);
-      upsertChart("barChart", { type:"bar", data:{ labels:months.map(m=>m.slice(5)), datasets:[{ label:"€", data:vals, backgroundColor:"#22c55e" }] } });
-      upsertChart("pieChart", { type:"doughnut", data:{ labels:["Basis","Extra"], datasets:[{ data:[3600,extraSum], backgroundColor:["#16a34a","#86efac"] }] } });
+      upsertChart("savingsChart", {
+        type: "bar",
+        data: { labels: months.map(m=>m.slice(5)), datasets: [{ label: "€ gespart", data: months.map(m=>Number(state.savingsByMonth[m]||0)), backgroundColor: "#16a34a", borderRadius: 6 }] },
+        options: { responsive: true }
+      });
 
-      // Recipes
-      document.getElementById("recList").innerHTML = state.recipes.map((r,i)=>`<div class="card"><strong>${r.title}</strong> <span class="tag">⭐ ${r.rating}/10</span><div class="muted">${r.cost}</div><p>${r.notes}</p><button class="danger" onclick="delRec(${i})">Löschen</button></div>`).join("");
+      const rLen = state.recipes.length;
+      if (state.recIndex >= rLen) state.recIndex = Math.max(0, rLen - 1);
+      document.getElementById("recPageCounter").textContent = rLen ? `${state.recIndex+1} / ${rLen}` : "0 / 0";
+      const rView = document.getElementById("recActiveView");
+      if (!rLen) {
+        rView.innerHTML = `<p class="muted" style="font-family:Georgia, serif;">Noch keine Rezepte aufgeschlagen. Schreib links deine erste Seite!</p>`;
+      } else {
+        const r = state.recipes[state.recIndex];
+        rView.innerHTML = `
+          <h3 style="font-family:Georgia, serif; font-size:1.3rem;">${r.title}</h3>
+          <div class="row" style="margin:6px 0;"><span class="tag">⭐ ${r.rating}/10</span><span class="tiny">${r.cost||""}</span></div>
+          <p style="font-family:Georgia, serif; line-height:1.5; white-space:pre-wrap;">${r.notes||"—"}</p>
+          <button class="danger" onclick="delRec(${state.recIndex})">Seite entfernen</button>`;
+      }
 
-      // Store & Coin log
-      document.getElementById("storeList").innerHTML = STORE_ITEMS.map(it => {
-        const own = state.owned.includes(it.id) || state.owned.includes(it.name);
-        const label = (it.kind!=="consumable" && own) ? "Besitzt" : `${it.cost} 🪙`;
-        return `<div class="habit-row"><span><strong>${it.name}</strong></span><button class="primary" onclick="buyItem('${it.id}')">${label}</button></div>`;
+      document.getElementById("shopShelf").innerHTML = STORE_ITEMS.map(it => {
+        const own = state.owned.includes(it.id);
+        return `<div class="shop-item" onclick="openShopModal('${it.id}')">
+          <div class="shop-icon">${it.icon}</div>
+          <div style="font-weight:800; font-size:0.88rem;">${it.name}</div>
+          <div class="tiny" style="color:#b45309; margin-top:4px;">${(it.kind!=="consumable"&&own)?"Im Besitz":`🪙 ${it.cost}`}</div>
+        </div>`;
       }).join("");
       document.getElementById("coinLogList").innerHTML = state.coinLog.length
-        ? state.coinLog.map(c=>`<div>${c.date}: −${c.cost} 🪙 — ${c.label}</div>`).join("")
+        ? state.coinLog.map(c=>`<div>• ${c.date}: −${c.cost} 🪙 — <strong>${c.label}</strong></div>`).join("")
         : "Noch keine Münzen ausgegeben.";
 
-      // Foods, Weight, Books, Wrapped
-      document.getElementById("foodList").innerHTML = (log.foods||[]).map((f,i)=>`<div class="habit-row"><span>${f.slot}: ${f.name} (${f.kcal} kcal)</span><button class="danger" onclick="delFood(${i})">✕</button></div>`).join("");
-      upsertChart("weightChart", { type:"line", data:{ labels:state.weights.map(w=>w.date), datasets:[{ label:"kg", data:state.weights.map(w=>w.kg), borderColor:"#16a34a" }] } });
-      document.getElementById("bookList").innerHTML = state.books.map((b,i)=>`<div class="habit-row" style="flex-direction:column;align-items:stretch;"><div class="row" style="justify-content:space-between;"><strong>${b.done?"✅ ":""}${b.title}</strong><span>${b.cur}/${b.total} S.</span></div><input type="range" min="0" max="${b.total}" value="${b.cur}" oninput="setBook(${i},this.value)"/></div>`).join("");
+      document.getElementById("calGoalInput").value = calGoal;
+      const rem = calGoal - kcalSum;
+      document.getElementById("calRemainPill").textContent = rem >= 0 ? `Noch ${rem} kcal` : `${Math.abs(rem)} kcal über Ziel`;
+      document.getElementById("calBar").style.width = `${Math.min(100, Math.round(kcalSum/calGoal*100))}%`;
+      const sumM = (k) => Math.round(foods.reduce((s,f)=>s+Number(f[k]||0),0));
+      document.getElementById("mProt").textContent = `${sumM("p")} g`;
+      document.getElementById("mCarb").textContent = `${sumM("c")} g`;
+      document.getElementById("mFat").textContent = `${sumM("f")} g`;
+      document.getElementById("mFib").textContent = `${sumM("fib")} g`;
+      document.getElementById("foodList").innerHTML = foods.map((f,i)=>`<div class="habit-row"><span><strong>${f.slot}:</strong> ${f.name} (${f.amount}${f.unit}) · ${f.kcal} kcal</span><button class="danger" onclick="delFood(${i})">✕</button></div>`).join("");
+
+      const lastW = state.weights[state.weights.length-1];
+      document.getElementById("scaleWeightDisp").textContent = `${(lastW?.kg ?? 78).toFixed(1)} kg`;
+      document.getElementById("scaleBmiDisp").textContent = lastW?.bmi ? lastW.bmi.toFixed(1) : "—";
+      document.getElementById("scaleFatDisp").textContent = lastW?.fat ? `${lastW.fat.toFixed(1)}%` : "—";
+      document.getElementById("scaleGoalDisp").textContent = `${Number(state.weightGoal||78).toFixed(1)} kg`;
+      upsertChart("weightChart", { type:"line", data:{ labels:state.weights.map(w=>w.date), datasets:[{ label:"kg", data:state.weights.map(w=>w.kg), borderColor:"#16a34a", tension:0.25 }] } });
+
+      document.getElementById("bookList").innerHTML = state.books.length ? state.books.map((b,i)=>{
+        const pctB = Math.min(100, Math.round(b.cur/Math.max(1,b.total)*100));
+        const stars = b.done ? `<div class="stars" title="Bewertung">${[1,2,3,4,5].map(n=>`<span class="star ${n<=(b.stars||0)?"on":""}" onclick="rateBook(${i},${n})">★</span>`).join("")}</div>` : "";
+        return `<div class="habit-row" style="flex-direction:column; align-items:stretch;">
+          <div class="row" style="justify-content:space-between;">
+            <strong onclick="renameBook(${i})" style="cursor:pointer;">${b.done?"✅ ":""}${b.title} ✏️</strong>
+            <div class="row">${stars}<span class="tiny">${b.cur}/${b.total} (${pctB}%)</span><button class="danger" style="padding:3px 7px;" onclick="delBook(${i})">−</button></div>
+          </div>
+          <input type="range" min="0" max="${b.total}" value="${b.cur}" oninput="setBook(${i},this.value)"/>
+        </div>`;
+      }).join("") : `<p class="muted">Noch keine Bücher im Regal — lege oben dein erstes an!</p>`;
+
       const healthyDays = Object.values(state.logs).filter(l=>(l.habitIds||[]).includes("essen")).length;
+      const sportDays = Object.values(state.logs).filter(l=>(l.habitIds||[]).includes("sport")).length;
       const booksDone = state.books.filter(b=>b.done).length;
-      document.getElementById("wrappedBox").innerHTML = `<p>Gesund gegessen: <strong>${healthyDays} Tage</strong> · Gespart: <strong>${3600+extraSum} €</strong> · Bücher: <strong>${booksDone}/4</strong> · Essen bestellt: <strong>${orderYear}×</strong></p>`;
+      const totalDone = Object.values(state.logs).reduce((s,l)=>s+(l.habitIds?.length||0),0);
+      document.getElementById("wrappedHeroText").textContent = `Du hast ${totalDone} Habit-Checkins gesammelt, ${sportDays}× trainiert und ${savedYear} € selbst gespart.`;
+      document.getElementById("wrappedStats").innerHTML = `
+        <div class="wrapped-stat w-green"><div class="tiny" style="color:#dcfce7;">GESUND GEGESSEN</div><div class="big">${healthyDays}</div><div>Tage durchgezogen</div></div>
+        <div class="wrapped-stat w-blue"><div class="tiny" style="color:#e0f2fe;">SELBST GESPART</div><div class="big">${savedYear} €</div><div>ohne Dauerauftrag</div></div>
+        <div class="wrapped-stat w-orange"><div class="tiny" style="color:#ffedd5;">ESSEN BESTELLT</div><div class="big">${orderYear}×</div><div>Lieferdienst</div></div>
+        <div class="wrapped-stat w-purple"><div class="tiny" style="color:#f3e8ff;">BÜCHER</div><div class="big">${booksDone}</div><div>abgeschlossen</div></div>
+      `;
+      const sportByMo = months.map(m => Object.entries(state.logs).filter(([d,l])=>d.startsWith(m)&&(l.habitIds||[]).includes("sport")).length);
+      const essenByMo = months.map(m => Object.entries(state.logs).filter(([d,l])=>d.startsWith(m)&&(l.habitIds||[]).includes("essen")).length);
+      upsertChart("wrappedBarChart", {
+        type:"bar",
+        data:{ labels:months.map(m=>m.slice(5)), datasets:[
+          { label:"Sport", data:sportByMo, backgroundColor:"#16a34a" },
+          { label:"Gesund", data:essenByMo, backgroundColor:"#86efac" }
+        ]}
+      });
+      upsertChart("wrappedDonutChart", {
+        type:"doughnut",
+        data:{ labels:["Sport","Gesund essen","Essen bestellt"], datasets:[{ data:[sportDays, healthyDays, Math.max(1, orderYear)], backgroundColor:["#15803d","#4ade80","#f87171"] }] }
+      });
+      const topRec = [...state.recipes].sort((a,b)=>b.rating-a.rating)[0];
+      const topBook = [...state.books].filter(b=>b.done).sort((a,b)=>(b.stars||0)-(a.stars||0))[0];
+      document.getElementById("wrappedHighlights").innerHTML = `
+        <div class="habit-row"><span>🍽️ Top-Rezept:</span><strong>${topRec ? `${topRec.title} (${topRec.rating}/10)` : "Noch keins eingetragen"}</strong></div>
+        <div class="habit-row"><span>📚 Bestes Buch:</span><strong>${topBook ? `${topBook.title} (${topBook.stars||0}★)` : "Noch kein Buch bewertet"}</strong></div>
+        <div class="habit-row"><span>🐾 Aktives Monster:</span><strong>${activeM.name} (Stufe ${mStage}/3)</strong></div>
+      `;
     }
 
     window.toggleWidget = (k,v) => { state.widgets[k]=v; save(); };
-    window.setActiveMonster = (id) => { state.activeMonsterId=id; state.monsters.forEach(m=>{if(m.id===id)m.inBox=false;}); save(); };
-    window.toggleBox = (id) => { const m=state.monsters.find(x=>x.id===id); if(m)m.inBox=!m.inBox; save(); };
-    window.toggleEquip = (a) => { state.equippedAcc = state.equippedAcc===a ? null : a; save(); };
+    window.setActiveMonster = (id) => { state.activeMonsterId=id; state.monsters.forEach(m=>{m.inBox=(m.id!==id);}); state.moodOverride=null; save(); };
+    window.toggleEquip = (icon) => { state.equippedAcc = state.equippedAcc===icon ? null : icon; save(); };
     window.delRec = (i) => { state.recipes.splice(i,1); save(); };
     window.delFood = (i) => { dayLog(state.currentDate).foods.splice(i,1); save(); };
-    window.setBook = (i,v) => { const b=state.books[i]; b.cur=Number(v); if(b.cur>=b.total&&!b.done){b.done=true;grantXp(120,60);} save(); };
-    window.buyItem = (id) => {
+    window.delBook = (i) => { state.books.splice(i,1); save(); };
+    window.renameBook = (i) => { const n = prompt("Neuer Buchtitel:", state.books[i].title); if(n&&n.trim()){ state.books[i].title=n.trim(); save(); } };
+    window.rateBook = (i, s) => { state.books[i].stars = s; save(); };
+    window.setBook = (i, v) => { const b=state.books[i]; b.cur=Number(v); if(b.cur>=b.total&&!b.done){b.done=true; grantXp(100,50);} save(); };
+
+    let modalItemId = null;
+    window.openShopModal = (id) => {
       const it = STORE_ITEMS.find(x=>x.id===id); if(!it) return;
+      modalItemId = id;
+      document.getElementById("modalIcon").textContent = it.icon;
+      document.getElementById("modalTitle").textContent = it.name;
+      document.getElementById("modalDesc").textContent = it.desc;
+      const own = it.kind!=="consumable" && state.owned.includes(it.id);
+      const btn = document.getElementById("modalBuyBtn");
+      btn.textContent = own ? "Im Besitz" : `Kaufen (${it.cost} 🪙)`;
+      btn.disabled = own;
+      document.getElementById("shopModal").classList.add("open");
+    };
+    document.getElementById("modalClose").onclick = () => document.getElementById("shopModal").classList.remove("open");
+    document.getElementById("modalBuyBtn").onclick = () => {
+      const it = STORE_ITEMS.find(x=>x.id===modalItemId); if(!it) return;
       if(state.coins < it.cost) return alert("Nicht genug Münzen.");
       if(it.id==="shisha_joker") state.shishaJoker++;
       else if(it.id==="cheat_pass") state.cheatPasses++;
       else if(it.id==="xp_boost") state.xpBoostDays++;
       else if(it.kind==="bg") { state.owned.push(it.id); state.bg=it.id.replace("bg_",""); }
-      else { state.owned.push(it.name); state.equippedAcc=it.name; }
-      logCoin(it.name, it.cost); save();
+      else { state.owned.push(it.id); state.equippedAcc=it.icon; }
+      logCoin(it.name, it.cost);
+      document.getElementById("shopModal").classList.remove("open");
+      save();
     };
 
     function switchPanel(p){
@@ -654,7 +1024,7 @@
       ["store","calories","weight","books","wrapped","backup"].forEach(k=>document.getElementById(`xsub-${k}`).style.display=k===b.dataset.xsub?"block":"none");
     });
     document.querySelectorAll(".bgBtn").forEach(b=>b.onclick=()=>{
-      const bg = b.dataset.bg;
+      const bg=b.dataset.bg;
       if(bg==="forest" || state.owned.includes(`bg_${bg}`)) { state.bg=bg; save(); }
       else alert("Bitte zuerst im Store freischalten.");
     });
@@ -666,46 +1036,151 @@
     document.getElementById("orderPlus").onclick=()=>{dayLog(state.currentDate).foodOrdered++;save();};
     document.getElementById("orderMinus").onclick=()=>{const l=dayLog(state.currentDate);l.foodOrdered=Math.max(0,l.foodOrdered-1);save();};
     document.getElementById("addHabitBtn").onclick=()=>{const n=document.getElementById("newHabitName").value.trim();if(!n)return;state.habits.push({id:"h_"+Date.now(),name:n,freq:document.getElementById("newHabitFreq").value,xp:20,coins:10});document.getElementById("newHabitName").value="";save();};
-    document.getElementById("addSavingsBtn").onclick=()=>{const v=Number(document.getElementById("extraSavings").value||0);if(!v)return;const ym=state.currentDate.slice(0,7);state.extraSavings[ym]=Number(state.extraSavings[ym]||0)+v;document.getElementById("extraSavings").value="";save();};
-    document.getElementById("monsterStage").onclick=document.getElementById("petBtn").onclick=()=>{
-      const now = Date.now();
-      const wrap = document.getElementById("monsterWrap");
-      wrap.classList.add("pet"); setTimeout(()=>wrap.classList.remove("pet"), 320);
-      if(now - state.lastPetAt > 15000){ state.lastPetAt = now; grantXp(5, 1); document.getElementById("monsterReaction").textContent = "💚 Schnurrt & freut sich (+5 XP)!"; save(); }
-      else document.getElementById("monsterReaction").textContent = "✨ Genießt das Streicheln";
+    document.getElementById("addSavingsBtn").onclick=()=>{const v=Number(document.getElementById("savingsAmount").value||0);if(!v)return;const ym=state.currentDate.slice(0,7);state.savingsByMonth[ym]=Number(state.savingsByMonth[ym]||0)+v;document.getElementById("savingsAmount").value="";save();};
+    document.getElementById("subSavingsBtn").onclick=()=>{const v=Number(document.getElementById("savingsAmount").value||0);if(!v)return;const ym=state.currentDate.slice(0,7);state.savingsByMonth[ym]=Math.max(0,Number(state.savingsByMonth[ym]||0)-v);document.getElementById("savingsAmount").value="";save();};
+
+    const triggerPet = () => {
+      const m = state.monsters.find(x=>x.id===state.activeMonsterId) || state.monsters[0];
+      const w = document.getElementById("monsterWrap");
+      w.classList.remove("pet-anim"); void w.offsetWidth; w.classList.add("pet-anim");
+      spawnBurst(m.element);
+      state.moodOverride = "💚 Schnurrt zufrieden & genießt das Streicheln!";
+      document.getElementById("monsterMoodText").textContent = `Stimmung: ${state.moodOverride}`;
+      setTimeout(()=>{ state.moodOverride=null; }, 4500);
     };
-    document.getElementById("feedBtn").onclick=()=>{
+    document.getElementById("monsterStage").onclick = triggerPet;
+    document.getElementById("petBtn").onclick = triggerPet;
+    document.getElementById("feedBtn").onclick = () => {
       if(state.coins < 15) return alert("Nicht genug Münzen.");
       logCoin("Monster gefüttert", 15);
       const m = state.monsters.find(x=>x.id===state.activeMonsterId); if(m) m.xp += 35;
-      document.getElementById("monsterReaction").textContent = "🍃 Mjam! (+35 Monster-XP)";
+      state.moodOverride = "🍎 Lecker! (+35 Monster-XP)";
       save();
     };
-    document.getElementById("prestigeBtn").onclick=()=>{
+    document.getElementById("prestigeBtn").onclick = () => {
       const m = state.monsters.find(x=>x.id===state.activeMonsterId);
-      if(!m || m.xp < 300) return alert("Braucht mind. 300 Monster-XP für Prestige.");
+      if(!m || m.xp < 300) return alert("Erreiche zuerst Stufe 3 (300 Monster-XP).");
       m.xp = 0; state.prestiges++;
-      state.monsters.push({ id:"egg_"+Date.now(), name:`Ei-Spross #${state.prestiges+1}`, element:"Licht", xp:0, inBox:true, color:"#a3e635", stroke:"#365314" });
       save();
     };
-    document.getElementById("addRecBtn").onclick=()=>{const t=document.getElementById("recTitle").value.trim();if(!t)return;state.recipes.unshift({title:t,rating:Number(document.getElementById("recRating").value||8),cost:document.getElementById("recCost").value.trim(),notes:document.getElementById("recNotes").value.trim()});grantXp(30,15);document.getElementById("recTitle").value="";document.getElementById("recNotes").value="";save();};
-    document.getElementById("addFoodBtn").onclick=()=>{const n=document.getElementById("foodName").value.trim();if(!n)return;dayLog(state.currentDate).foods.push({slot:document.getElementById("mealSlot").value,name:n,kcal:Number(document.getElementById("foodKcal").value||0)});document.getElementById("foodName").value="";document.getElementById("foodKcal").value="";save();};
-    document.getElementById("lookupBtn").onclick=async()=>{const c=document.getElementById("barcodeInput").value.trim();if(!c)return;try{const r=await fetch(`https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(c)}.json`);const d=await r.json();if(d.status===1){document.getElementById("foodName").value=d.product.product_name||c;document.getElementById("foodKcal").value=Math.round(d.product.nutriments?.["energy-kcal_100g"]||0);}else alert("Nicht gefunden.");}catch{alert("Fehler bei Abfrage.");}};
+
+    const flipPage = () => {
+      const p = document.getElementById("bookRightPage");
+      p.classList.remove("flip"); void p.offsetWidth; p.classList.add("flip");
+    };
+    document.getElementById("recPrevBtn").onclick = () => { if(state.recIndex>0){state.recIndex--; flipPage(); save();} };
+    document.getElementById("recNextBtn").onclick = () => { if(state.recIndex<state.recipes.length-1){state.recIndex++; flipPage(); save();} };
+    document.getElementById("addRecBtn").onclick = () => {
+      const t=document.getElementById("recTitle").value.trim(); if(!t)return;
+      state.recipes.unshift({ title:t, rating:Number(document.getElementById("recRating").value||8), cost:document.getElementById("recCost").value.trim(), notes:document.getElementById("recNotes").value.trim() });
+      state.recIndex = 0; grantXp(30,15); flipPage();
+      document.getElementById("recTitle").value=""; document.getElementById("recNotes").value=""; save();
+    };
+
+    let scannedFib100 = 0;
+    document.getElementById("calGoalInput").onchange = (e) => { state.calorieGoal = Number(e.target.value||2350); save(); };
+    document.getElementById("lookupBtn").onclick = async () => {
+      const c = document.getElementById("barcodeInput").value.trim(); if(!c)return;
+      try {
+        const r = await fetch(`https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(c)}.json`);
+        const d = await r.json();
+        if(d.status===1 && d.product){
+          const n = d.product.nutriments || {};
+          document.getElementById("foodName").value = d.product.product_name || c;
+          document.getElementById("foodKcal100").value = Math.round(n["energy-kcal_100g"]||0);
+          document.getElementById("foodP100").value = Math.round(n.proteins_100g||0);
+          document.getElementById("foodC100").value = Math.round(n.carbohydrates_100g||0);
+          document.getElementById("foodF100").value = Math.round(n.fat_100g||0);
+          scannedFib100 = Number(n.fiber_100g||0);
+          document.getElementById("scannedPreview").textContent = `Gefunden: ${d.product.product_name} — Werte pro 100g/ml geladen.`;
+        } else alert("Produkt nicht gefunden.");
+      } catch { alert("Abfrage fehlgeschlagen."); }
+    };
+    document.getElementById("addFoodBtn").onclick = () => {
+      const name = document.getElementById("foodName").value.trim(); if(!name)return;
+      const amt = Number(document.getElementById("foodAmount").value||100);
+      const factor = amt / 100;
+      dayLog(state.currentDate).foods.push({
+        slot: document.getElementById("mealSlot").value,
+        name, amount: amt, unit: document.getElementById("foodUnit").value,
+        kcal: Math.round(Number(document.getElementById("foodKcal100").value||0) * factor),
+        p: Math.round(Number(document.getElementById("foodP100").value||0) * factor),
+        c: Math.round(Number(document.getElementById("foodC100").value||0) * factor),
+        f: Math.round(Number(document.getElementById("foodF100").value||0) * factor),
+        fib: Math.round(scannedFib100 * factor)
+      });
+      scannedFib100 = 0;
+      document.getElementById("foodName").value="";
+      save();
+    };
+
     let camStream = null;
-    document.getElementById("toggleCamBtn").onclick=async()=>{
+    document.getElementById("toggleCamBtn").onclick = async () => {
       const vid = document.getElementById("camVideo");
       if(camStream){ camStream.getTracks().forEach(t=>t.stop()); camStream=null; vid.style.display="none"; return; }
-      try{ camStream = await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}}); vid.srcObject=camStream; vid.style.display="block"; }
-      catch{ alert("Kamera nicht freigegeben – Barcode manuell eintippen."); }
+      try {
+        camStream = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:"environment" } });
+        vid.srcObject = camStream; vid.style.display = "block";
+        if ("BarcodeDetector" in window) {
+          const det = new BarcodeDetector({ formats:["ean_13","ean_8","upc_a"] });
+          const scanLoop = async () => {
+            if (!camStream) return;
+            try {
+              const codes = await det.detect(vid);
+              if (codes.length) {
+                document.getElementById("barcodeInput").value = codes[0].rawValue;
+                camStream.getTracks().forEach(t=>t.stop()); camStream=null; vid.style.display="none";
+                document.getElementById("lookupBtn").click();
+                return;
+              }
+            } catch {}
+            requestAnimationFrame(scanLoop);
+          };
+          requestAnimationFrame(scanLoop);
+        }
+      } catch { alert("Kamera-Berechtigung verweigert. Stelle sicher, dass die neue APK mit build-apk.yml gebaut wurde."); }
     };
-    document.getElementById("addWeightBtn").onclick=()=>{const kg=Number(document.getElementById("wKg").value);if(!kg)return;state.weights.push({date:state.currentDate,kg,bmi:Number(document.getElementById("wBmi").value||0),fat:Number(document.getElementById("wFat").value||0)});save();};
-    document.getElementById("notifBtn").onclick=async()=>{if("Notification"in window)await Notification.requestPermission();};
-    document.getElementById("smartBtn").onclick=()=>{const o=state.habits.filter(h=>h.freq==="daily"&&!dayLog(todayISO()).habitIds.includes(h.id)).length;const msg=o?`Sprossly 20:00-Check: Noch ${o} offene Habits.`:`Sprossly 20:00-Check: Alles erledigt!`;document.getElementById("reminderText").textContent=msg;document.getElementById("reminderBanner").style.display="flex";if(Notification.permission==="granted")new Notification("Sprossly",{body:msg});};
-    document.getElementById("dismissBanner").onclick=()=>document.getElementById("reminderBanner").style.display="none";
-    document.getElementById("exportBtn").onclick=()=>{const b=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=`sprossly-v2-${todayISO()}.json`;a.click();};
-    document.getElementById("importFile").onchange=(e)=>{const f=e.target.files?.[0];if(!f)retun;const r=new FileReader();r.onload=()=>{state={...defaultState(),...JSON.parse(r.result)};save();};r.readAsText(f);};
+
+    document.getElementById("addWeightBtn").onclick = () => {
+      const kg = Number(document.getElementById("wKg").value); if(!kg)return;
+      if(document.getElementById("wGoal").value) state.weightGoal = Number(document.getElementById("wGoal").value);
+      state.weights.push({ date:state.currentDate, kg, bmi:Number(document.getElementById("wBmi").value||0), fat:Number(document.getElementById("wFat").value||0) });
+      save();
+    };
+    document.getElementById("addBookBtn").onclick = () => {
+      const t = document.getElementById("bookTitleInput").value.trim(); if(!t)return;
+      state.books.push({ title:t, total:Number(document.getElementById("bookPagesInput").value||250), cur:0, done:false, stars:0 });
+      document.getElementById("bookTitleInput").value=""; save();
+    };
+    document.getElementById("notifBtn").onclick = async () => { if("Notification"in window) await Notification.requestPermission(); };
+    document.getElementById("smartBtn").onclick = () => {
+      const o = state.habits.filter(h=>h.freq==="daily"&&!dayLog(todayISO()).habitIds.includes(h.id)).length;
+      const msg = o ? `Sprossly 20:00-Check: Noch ${o} offene Habits!` : `Sprossly 20:00-Check: Alles erledigt!`;
+      document.getElementById("reminderText").textContent = msg;
+      document.getElementById("reminderBanner").style.display = "flex";
+      if(Notification.permission==="granted") new Notification("Sprossly",{body:msg});
+    };
+    document.getElementById("dismissBanner").onclick = () => document.getElementById("reminderBanner").style.display="none";
+    document.getElementById("exportBtn").onclick = () => {
+      const b = new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+      const a = document.createElement("a"); a.href=URL.createObjectURL(b); a.download=`sprossly-backup-${todayISO()}.json`; a.click();
+    };
+    document.getElementById("importFile").onchange = (e) => {
+      const f = e.target.files?.[0]; if(!f)return;
+      const r = new FileReader(); r.onload=()=>{ state={...defaultState(),...JSON.parse(r.result)}; save(); }; r.readAsText(f);
+    };
 
     render();
   </script>
 </body>
 </html>
+```[cite: 2]
+
+### Kurz zum Einsetzen auf GitHub
+1. Öffne **`index.html`** in deinem Repo und klicke auf das Stiftsymbol (**Edit**), ersetze den Inhalt und klicke auf **Commit changes**[cite: 2, 26].
+2. Prüfe unter **Actions**, ob ein Lauf startet[cite: 1, 26]. Falls nichts startet, liegt das meistens an der doppelten `build-apk.yml` im Root – die eigentliche Workflow-Datei gehört nach `.github/workflows/build-apk.yml`[cite: 1, 26].
+
+<ElicitationsGroup message="Falls beim Build oder beim Testen etwas auffällt:">
+  <Elicitation label="Workflow-Pfad prüfen" query="Wie räume ich die doppelte build-apk.yml im Hauptordner sauber auf?"/>
+  <Elicitation label="Bilder testen" query="In der App sehe ich noch das Fallback-SVG statt der PNGs. Was prüfe ich?"/>
+</ElicitationsGroup>
