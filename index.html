@@ -4,156 +4,121 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#16a34a" />
-  <title>Sprossly — Habit-Tracker & Gamification</title>
+  <title>Sprossly v2 — Habit-Tracker & Monster-Box</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <style>
     :root {
-      --bg: #f3fbf5;
-      --card: #ffffff;
-      --card-soft: #e8f7ec;
-      --ink: #0f2918;
-      --muted: #4b6b55;
-      --green: #16a34a;
-      --green-dark: #14532d;
-      --green-light: #dcfce7;
-      --mint: #86efac;
-      --gold: #eab308;
-      --danger: #dc2626;
-      --border: #cde8d5;
-      --shadow: 0 10px 25px rgba(20, 83, 45, 0.08);
-      --radius: 18px;
+      --bg: #f3fbf5; --card: #ffffff; --card-soft: #e8f7ec; --ink: #0f2918;
+      --muted: #4b6b55; --green: #16a34a; --green-dark: #14532d; --green-light: #dcfce7;
+      --danger: #dc2626; --warn: #d97706; --border: #cde8d5;
+      --shadow: 0 10px 24px rgba(20, 83, 45, 0.08); --radius: 18px;
     }
     * { box-sizing: border-box; }
     body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: linear-gradient(180deg, #e7f8ec 0%, var(--bg) 35%, #f8fcf9 100%);
-      color: var(--ink);
-      min-height: 100vh;
-      padding-bottom: 86px;
+      margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: linear-gradient(180deg, #e7f8ec 0%, var(--bg) 40%, #f8fcf9 100%);
+      color: var(--ink); min-height: 100vh; padding-bottom: 84px;
     }
     header {
       position: sticky; top: 0; z-index: 20;
-      background: rgba(255,255,255,0.92); backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
-      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+      background: rgba(255,255,255,0.94); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border); padding: 10px 14px;
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.2rem; color: var(--green-dark); }
-    .badges { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .brand { font-weight: 800; font-size: 1.15rem; color: var(--green-dark); }
+    .date-bar, .badges, .row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .pill {
       background: var(--card-soft); border: 1px solid var(--border);
-      padding: 6px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 700; color: var(--green-dark);
-    }
-    .date-bar {
-      display: flex; align-items: center; gap: 8px;
+      padding: 5px 11px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; color: var(--green-dark);
     }
     button {
-      cursor: pointer; border: 1px solid var(--border); background: var(--card);
-      color: var(--ink); border-radius: 12px; padding: 8px 12px; font-weight: 600;
-      transition: transform 0.08s ease, background 0.15s ease;
+      cursor: pointer; border: 1px solid var(--border); background: var(--card); color: var(--ink);
+      border-radius: 12px; padding: 8px 12px; font-weight: 600; transition: transform 0.08s ease, background 0.15s ease;
     }
     button:hover { background: var(--card-soft); }
-    button:active { transform: scale(0.98); }
+    button:active { transform: scale(0.97); }
     button.primary { background: var(--green); color: #fff; border-color: var(--green); }
-    button.primary:hover { background: #15803d; }
     button.danger { background: #fef2f2; color: var(--danger); border-color: #fecaca; }
-    main { max-width: 1060px; margin: 18px auto; padding: 0 14px; }
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    main { max-width: 1040px; margin: 16px auto; padding: 0 14px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 18px; box-shadow: var(--shadow); margin-bottom: 16px;
+      padding: 16px; box-shadow: var(--shadow); margin-bottom: 14px;
     }
-    h2, h3 { margin: 0 0 10px; color: var(--green-dark); }
-    .muted { color: var(--muted); font-size: 0.9rem; }
-    .progress-wrap { background: #e5f3e8; border-radius: 999px; height: 12px; overflow: hidden; margin: 8px 0; }
-    .progress-bar { background: linear-gradient(90deg, #22c55e, #15803d); height: 100%; transition: width 0.3s ease; }
+    h2, h3 { margin: 0 0 8px; color: var(--green-dark); }
+    .muted { color: var(--muted); font-size: 0.88rem; }
+    .progress-wrap { background: #e5f3e8; border-radius: 999px; height: 11px; overflow: hidden; margin: 8px 0; }
+    .progress-bar { background: linear-gradient(90deg, #22c55e, #15803d); height: 100%; transition: width 0.25s ease; }
 
-    /* Monster stage with high contrast */
-    .monster-stage {
-      background: radial-gradient(circle at 50% 25%, #1f5133 0%, #0d2618 75%, #07160e 100%);
-      border: 2px solid #14532d;
-      border-radius: 20px;
-      padding: 20px;
+    /* Monster stage + settings + pet reaction */
+    .stage {
+      position: relative; border-radius: 20px; padding: 22px; min-height: 250px;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      box-shadow: inset 0 0 35px rgba(0,0,0,0.45), 0 12px 24px rgba(15,41,24,0.22);
-      position: relative;
-      overflow: hidden;
+      border: 2px solid #14532d; overflow: hidden; cursor: pointer; user-select: none;
+      box-shadow: inset 0 0 40px rgba(0,0,0,0.45), 0 12px 24px rgba(15,41,24,0.2);
     }
-    .monster-svg {
-      width: 190px; height: 190px;
-      filter: drop-shadow(0 12px 14px rgba(0,0,0,0.55));
-      animation: breathe 3.2s ease-in-out infinite;
+    .stage.forest { background: radial-gradient(circle at 50% 25%, #24633e 0%, #0d2618 80%); }
+    .stage.moonlake { background: radial-gradient(circle at 50% 20%, #1e4d6b 0%, #0a1b2a 82%); }
+    .stage.ember { background: radial-gradient(circle at 50% 25%, #7c2d12 0%, #27100b 82%); }
+    .monster-wrap { position: relative; transition: transform 0.25s ease; }
+    .monster-wrap.pet { transform: scale(1.1) rotate(-3deg); }
+    .monster-svg { width: 175px; height: 175px; filter: drop-shadow(0 12px 14px rgba(0,0,0,0.55)); animation: floaty 3.2s ease-in-out infinite; }
+    @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    .acc-badge {
+      position: absolute; top: -10px; right: -8px; background: rgba(255,255,255,0.92);
+      color: #0f2918; font-size: 0.78rem; font-weight: 800; padding: 4px 8px; border-radius: 999px;
     }
-    @keyframes breathe {
-      0%, 100% { transform: translateY(0px) scale(1); }
-      50% { transform: translateY(-6px) scale(1.025); }
+    .reaction {
+      position: absolute; top: 12px; left: 14px; background: rgba(0,0,0,0.55); color: #fff;
+      padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
     }
 
     .habit-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 12px; border: 1px solid var(--border); border-radius: 14px;
-      background: #fbfffc; margin-bottom: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px; border: 1px solid var(--border); border-radius: 14px; background: #fbfffc; margin-bottom: 9px;
     }
-    .habit-left { display: flex; align-items: center; gap: 12px; }
-    .habit-row input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--green); cursor: pointer; }
-    .tag { font-size: 0.75rem; padding: 3px 8px; border-radius: 999px; background: var(--green-light); color: var(--green-dark); font-weight: 700; }
+    .order-box {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 14px; border-radius: 14px; border: 1px solid var(--border); background: #f4f8f5;
+    }
+    .order-box.active-order { background: #fff5f5; border-color: #fecaca; }
+    .ampel-ok { color: var(--green-dark); font-weight: 700; }
+    .ampel-warn { color: var(--warn); font-weight: 800; }
+    .ampel-over { color: var(--danger); font-weight: 800; }
 
-    /* Calendar with Sport fill + diagonal slashes for Kreatin & Gesund essen */
-    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 10px; }
-    .cal-head { text-align: center; font-weight: 700; font-size: 0.8rem; color: var(--muted); padding: 4px 0; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 8px; }
     .cal-day {
-      position: relative; aspect-ratio: 1 / 1; border-radius: 10px;
-      border: 1px solid var(--border); background: #f8fcf9;
-      display: flex; align-items: flex-start; justify-content: flex-start;
-      padding: 5px; font-size: 0.82rem; font-weight: 700; cursor: pointer; overflow: hidden;
+      position: relative; aspect-ratio: 1/1; border-radius: 10px; border: 1px solid var(--border);
+      background: #f8fcf9; padding: 5px; font-size: 0.82rem; font-weight: 700; cursor: pointer; overflow: hidden;
     }
     .cal-day.sport { background: #4ade80; color: #052e16; border-color: #16a34a; }
-    .cal-day.kreatin::before,
-    .cal-day.essen::after {
-      content: ""; position: absolute; inset: 0; pointer-events: none;
-    }
-    .cal-day.kreatin::before {
-      background: linear-gradient(to bottom right, transparent calc(50% - 1.5px), rgba(15,23,42,0.8) calc(50% - 1.5px), rgba(15,23,42,0.8) calc(50% + 1.5px), transparent calc(50% + 1.5px));
-    }
-    .cal-day.essen::after {
-      background: linear-gradient(to top right, transparent calc(50% - 1.5px), rgba(20,83,45,0.85) calc(50% - 1.5px), rgba(20,83,45,0.85) calc(50% + 1.5px), transparent calc(50% + 1.5px));
-    }
+    .cal-day.kreatin::before { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(to bottom right, transparent calc(50% - 1.5px), rgba(15,23,42,0.82) calc(50% - 1.5px), rgba(15,23,42,0.82) calc(50% + 1.5px), transparent calc(50% + 1.5px)); }
+    .cal-day.essen::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(to top right, transparent calc(50% - 1.5px), rgba(20,83,45,0.85) calc(50% - 1.5px), rgba(20,83,45,0.85) calc(50% + 1.5px), transparent calc(50% + 1.5px)); }
 
-    input, select, textarea {
-      width: 100%; padding: 9px 11px; border: 1px solid var(--border);
-      border-radius: 11px; font-family: inherit; font-size: 0.92rem; background: #fff;
-    }
-    .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 10px; }
-    .wrapped-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
-    .wrapped-card {
-      background: linear-gradient(135deg, #14532d 0%, #16a34a 100%);
-      color: #fff; border-radius: 18px; padding: 18px;
-    }
-    .wrapped-num { font-size: 2.1rem; font-weight: 900; line-height: 1.1; margin: 6px 0; }
+    input, select, textarea { width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 11px; font-family: inherit; }
+    .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 9px; margin-bottom: 9px; }
+    .tag { font-size: 0.74rem; padding: 2px 8px; border-radius: 999px; background: var(--green-light); color: var(--green-dark); font-weight: 700; }
+    .subtabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .subtab.active { background: var(--green); color: #fff; border-color: var(--green); }
+    .medal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+    .medal { border: 1px solid var(--border); border-radius: 14px; padding: 12px; background: #f8fcf9; }
+    .medal.unlocked { background: #ecfdf5; border-color: #22c55e; }
 
     nav.bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
-      background: #fff; border-top: 1px solid var(--border);
-      display: flex; overflow-x: auto; gap: 4px; padding: 6px 8px;
+      background: #fff; border-top: 1px solid var(--border); display: flex; padding: 6px 8px; gap: 4px;
     }
-    nav.bottom-nav button {
-      flex: 1 0 auto; border: none; background: transparent;
-      padding: 8px 10px; border-radius: 12px; font-size: 0.8rem; white-space: nowrap;
-    }
+    nav.bottom-nav button { flex: 1; border: none; background: transparent; padding: 9px 6px; border-radius: 12px; font-size: 0.82rem; }
     nav.bottom-nav button.active { background: var(--green-light); color: var(--green-dark); font-weight: 800; }
-    .banner {
-      background: #fef9c3; border: 1px solid #facc15; color: #713f12;
-      padding: 10px 14px; border-radius: 14px; margin-bottom: 14px; display: none;
-      align-items: center; justify-content: space-between; gap: 10px;
-    }
+    .banner { background: #fef9c3; border: 1px solid #facc15; color: #713f12; padding: 10px 14px; border-radius: 14px; margin-bottom: 12px; display: none; justify-content: space-between; align-items: center; }
+    video { width: 100%; max-height: 240px; border-radius: 12px; background: #000; display: none; margin-bottom: 8px; }
   </style>
 </head>
 <body>
   <header>
-    <div class="brand">🌿 Sprossly</div>
+    <div class="brand">🌿 Sprossly v2</div>
     <div class="date-bar">
       <button id="prevDay">◀</button>
       <strong id="dateLabel"></strong>
@@ -172,27 +137,25 @@
       <button class="primary" id="dismissBanner">OK</button>
     </div>
 
-    <!-- TAB 1: DASHBOARD -->
-    <section class="tab-panel active" id="tab-dashboard">
+    <!-- 1. HEUTE -->
+    <section class="panel active" id="panel-today">
       <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <div class="row" style="justify-content:space-between;">
           <div>
             <h2 style="margin:0;">Heute offen</h2>
             <div class="muted" id="openSummary"></div>
           </div>
-          <button class="danger" id="orderFoodBtn">🍔 Essen bestellt (+1)</button>
+          <span class="pill" id="sportHintPill"></span>
         </div>
         <div class="progress-wrap"><div class="progress-bar" id="openProgressBar"></div></div>
       </div>
 
       <div class="grid">
         <div class="card">
-          <h3>Deine Habits</h3>
+          <h3>Habits</h3>
           <div id="habitList"></div>
-          <hr style="border:none; border-top:1px solid var(--border); margin:14px 0;" />
-          <h3>Neues Habit anlegen</h3>
-          <div class="form-row">
-            <input id="newHabitName" placeholder="z. B. 10.000 Schritte" />
+          <div class="form-row" style="margin-top:10px;">
+            <input id="newHabitName" placeholder="Neues Habit..." />
             <select id="newHabitFreq">
               <option value="daily">Täglich</option>
               <option value="weekly">Wöchentlich</option>
@@ -204,261 +167,299 @@
 
         <div>
           <div class="card">
-            <h3>Wochenübersicht</h3>
-            <div id="weekSummary"></div>
+            <div class="row" style="justify-content:space-between;">
+              <h3 style="margin:0;">Wochenübersicht (Bausteine)</h3>
+              <button id="toggleWidgetConfig">⚙️ Bausteine</button>
+            </div>
+            <div id="widgetConfig" style="display:none; margin:8px 0; padding:8px; background:#f8fcf9; border-radius:12px;"></div>
+            <div id="weekWidgets" style="margin-top:8px;"></div>
           </div>
+
           <div class="card">
             <h3>Sparziel (min. 300 € / Monat)</h3>
-            <div id="savingsSummary"></div>
-            <div class="form-row" style="margin-top:10px;">
-              <input type="number" id="extraSavingsInput" placeholder="Extra € (z. B. 50)" min="1" />
-              <button class="primary" id="addSavingsBtn">+ Extra sparen</button>
+            <div id="savingsText" class="muted"></div>
+            <div class="form-row" style="margin-top:8px;">
+              <input type="number" id="extraSavings" placeholder="Extra €" min="1" />
+              <button class="primary" id="addSavingsBtn">+ Sparen</button>
             </div>
           </div>
+
           <div class="card">
-            <h3>Lese-Tracker (4 Bücher / Jahr)</h3>
-            <div id="booksMini"></div>
+            <h3>Gegen-Habit: Essen bestellt</h3>
+            <div class="order-box" id="orderBox">
+              <div>
+                <strong id="orderCountLabel">0× heute</strong>
+                <div class="muted" id="orderYearLabel"></div>
+              </div>
+              <div class="row">
+                <button id="orderMinus">−</button>
+                <button id="orderPlus">+</button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- TAB 2: MONSTER -->
-    <section class="tab-panel" id="tab-monster">
-      <div class="card">
-        <h2 id="monsterTitle">Sprossly</h2>
-        <div class="muted" id="monsterSubtitle"></div>
-        <div class="monster-stage" style="margin-top:12px;">
-          <svg class="monster-svg" viewBox="0 0 200 200" aria-label="Sprossly Monster">
-            <ellipse cx="100" cy="176" rx="54" ry="12" fill="rgba(0,0,0,0.45)" />
-            <path d="M58 64 C32 34, 24 58, 52 84 Z" fill="#22c55e" stroke="#14532d" stroke-width="4" />
-            <path d="M142 64 C168 34, 176 58, 148 84 Z" fill="#22c55e" stroke="#14532d" stroke-width="4" />
-            <ellipse cx="100" cy="116" rx="56" ry="52" fill="#4ade80" stroke="#14532d" stroke-width="4.5" />
-            <ellipse cx="100" cy="128" rx="34" ry="28" fill="#bbf7d0" stroke="#14532d" stroke-width="2.5" />
-            <path d="M100 64 C92 34, 114 22, 124 38 C114 48, 108 58, 100 64 Z" fill="#16a34a" stroke="#14532d" stroke-width="3.5" />
-            <circle cx="78" cy="104" r="11" fill="#0f2918" />
-            <circle cx="122" cy="104" r="11" fill="#0f2918" />
-            <circle cx="74" cy="100" r="4" fill="#ffffff" />
-            <circle cx="118" cy="100" r="4" fill="#ffffff" />
-            <ellipse cx="64" cy="118" rx="7" ry="4.5" fill="#f472b6" opacity="0.7" />
-            <ellipse cx="136" cy="118" rx="7" ry="4.5" fill="#f472b6" opacity="0.7" />
-            <path d="M86 122 Q100 134 114 122" fill="none" stroke="#14532d" stroke-width="3.5" stroke-linecap="round" />
-            <ellipse cx="68" cy="162" rx="16" ry="10" fill="#22c55e" stroke="#14532d" stroke-width="3.5" />
-            <ellipse cx="132" cy="162" rx="16" ry="10" fill="#22c55e" stroke="#14532d" stroke-width="3.5" />
-          </svg>
+    <!-- 2. MONSTER -->
+    <section class="panel" id="panel-monster">
+      <div class="subtabs">
+        <button class="subtab active" data-msub="stage">Bühne & Interaktion</button>
+        <button class="subtab" data-msub="box">Monster-Box & Lager</button>
+        <button class="subtab" data-msub="wardrobe">Skins & Settings</button>
+        <button class="subtab" data-msub="legacy">Orden & Endstufe</button>
+      </div>
+
+      <div id="msub-stage" class="card">
+        <div class="row" style="justify-content:space-between;">
+          <div>
+            <h2 id="monsterNameTitle" style="margin:0;"></h2>
+            <div class="muted" id="monsterMeta"></div>
+          </div>
+          <div class="row">
+            <button id="petBtn">✋ Streicheln</button>
+            <button class="primary" id="feedBtn">🍃 Füttern (15 🪙)</button>
+          </div>
         </div>
-        <div class="progress-wrap" style="margin-top:14px;"><div class="progress-bar" id="xpBar"></div></div>
+        <div class="stage forest" id="monsterStage" style="margin-top:12px;">
+          <div class="reaction" id="monsterReaction">Tippe zum Streicheln</div>
+          <div class="monster-wrap" id="monsterWrap">
+            <div class="acc-badge" id="accBadge">Kein Accessoire</div>
+            <svg class="monster-svg" id="monsterSvg" viewBox="0 0 200 200"></svg>
+          </div>
+        </div>
+        <div class="progress-wrap" style="margin-top:12px;"><div class="progress-bar" id="monsterXpBar"></div></div>
+      </div>
+
+      <div id="msub-box" class="card" style="display:none;">
+        <h3>Monster-Bibliothek & Lager</h3>
+        <div class="muted">Aktives Monster bekommt 100% XP, gelagerte Monster erhalten 25% Reserve-XP.</div>
+        <div id="monsterBoxList" style="margin-top:10px;"></div>
+      </div>
+
+      <div id="msub-wardrobe" class="card" style="display:none;">
+        <h3>Garderobe (An- & Ablegen) & Settings</h3>
+        <div class="muted" style="margin-bottom:8px;">Hintergrund / Setting:</div>
+        <div class="row" style="margin-bottom:12px;">
+          <button data-bg="forest" class="bgBtn">🌲 Waldlichtung</button>
+          <button data-bg="moonlake" class="bgBtn">🌊 Mondsee</button>
+          <button data-bg="ember" class="bgBtn">🔥 Vulkan-Pfad</button>
+        </div>
+        <div id="wardrobeList"></div>
+      </div>
+
+      <div id="msub-legacy" class="card" style="display:none;">
+        <h3>Langfristiger Sinn: Orden & Endstufe</h3>
+        <div class="muted" style="margin-bottom:10px;">
+          Erreiche Stufe 3 (Waldwächter / Endform) und sammle Jahres-Orden. Über <strong>Prestige</strong> startest du ein neues Ei in deiner Box – Orden & Jahresrückblick bleiben dauerhaft erhalten.
+        </div>
+        <div class="medal-grid" id="medalGrid"></div>
+        <div style="margin-top:12px;">
+          <button class="primary" id="prestigeBtn">✨ Endstufe-Prestige (Neues Ei in Box)</button>
+        </div>
       </div>
     </section>
 
-    <!-- TAB 3: KALENDER & STATS -->
-    <section class="tab-panel" id="tab-calendar">
+    <!-- 3. KALENDER -->
+    <section class="panel" id="panel-calendar">
       <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <h2 id="calMonthTitle">Kalender</h2>
-          <div class="muted">Grün = Sport · ＼ = Kreatin · ／ = Gesund essen (Klick = Tag öffnen)</div>
-        </div>
-        <div class="cal-grid" id="calendarGrid"></div>
+        <h2 id="calTitle">Kalender</h2>
+        <div class="muted">Grün = Sport · ＼ = Kreatin · ／ = Gesund essen</div>
+        <div class="cal-grid" id="calGrid"></div>
       </div>
       <div class="grid">
-        <div class="card">
-          <h3>Monatliche Ersparnisse (€)</h3>
-          <canvas id="savingsBarChart"></canvas>
-        </div>
-        <div class="card">
-          <h3>Sparverteilung (Basis vs. Extra)</h3>
-          <canvas id="savingsPieChart"></canvas>
-        </div>
+        <div class="card"><h3>Sparen pro Monat</h3><canvas id="barChart"></canvas></div>
+        <div class="card"><h3>Basis vs. Extra</h3><canvas id="pieChart"></canvas></div>
       </div>
     </section>
 
-    <!-- TAB 4: KOCHBUCH -->
-    <section class="tab-panel" id="tab-cookbook">
+    <!-- 4. KOCHBUCH -->
+    <section class="panel" id="panel-cookbook">
       <div class="card">
         <h2>Meal-Prep-Kochbuch</h2>
         <div class="form-row">
-          <input id="recipeTitle" placeholder="Rezept / Meal Prep Titel" />
-          <input type="number" id="recipeRating" min="1" max="10" value="8" placeholder="Bewertung 1-10" />
-          <input id="recipeCost" placeholder="Aufwand / Preis (z. B. Mittel, ~6€)" />
+          <input id="recTitle" placeholder="Titel" />
+          <input type="number" id="recRating" min="1" max="10" value="8" />
+          <input id="recCost" placeholder="Aufwand / Preis" />
         </div>
-        <textarea id="recipeNotes" rows="2" placeholder="Review: Schmeckt super, nächstes Mal keine Zwiebeln..."></textarea>
-        <div style="margin-top:10px;">
-          <button class="primary" id="addRecipeBtn">+ Ins Kochbuch speichern (+30 XP, +15 Münzen)</button>
-        </div>
+        <textarea id="recNotes" rows="2" placeholder="Review & Notizen..."></textarea>
+        <button class="primary" id="addRecBtn" style="margin-top:8px;">+ Speichern (+30 XP, +15 🪙)</button>
       </div>
-      <div id="recipeList"></div>
+      <div id="recList"></div>
     </section>
 
-    <!-- TAB 5: KALORIEN -->
-    <section class="tab-panel" id="tab-calories">
-      <div class="card">
-        <h2>Kalorien- & Barcode-Tracker (Open Food Facts)</h2>
+    <!-- 5. MEHR (Store, Coin-Log, Kalorien+Kamera, Waage, Bücher, Wrapped, Backup) -->
+    <section class="panel" id="panel-more">
+      <div class="subtabs">
+        <button class="subtab active" data-xsub="store">Store & Coins</button>
+        <button class="subtab" data-xsub="calories">Kalorien & Scan</button>
+        <button class="subtab" data-xsub="weight">Waage</button>
+        <button class="subtab" data-xsub="books">Bücher</button>
+        <button class="subtab" data-xsub="wrapped">Wrapped</button>
+        <button class="subtab" data-xsub="backup">Erinnerungen & Backup</button>
+      </div>
+
+      <div id="xsub-store" class="card">
+        <h3>Belohnungs- & Kosmetik-Store</h3>
+        <div id="storeList"></div>
+        <h3 style="margin-top:14px;">Coin-Verwendungsprotokoll</h3>
+        <div id="coinLogList" class="muted"></div>
+      </div>
+
+      <div id="xsub-calories" class="card" style="display:none;">
+        <h3>Kalorien & Barcode-Kamera</h3>
+        <video id="camVideo" autoplay playsinline></video>
         <div class="form-row">
-          <input id="barcodeInput" placeholder="Barcode (z. B. 4000417025005)" />
-          <button id="lookupBarcodeBtn">🔍 Produkt suchen</button>
-          <input type="number" id="calorieGoalInput" value="2300" placeholder="Tagesziel kcal" />
+          <input id="barcodeInput" placeholder="Barcode" />
+          <button id="toggleCamBtn">📷 Kamera</button>
+          <button id="lookupBtn">🔍 Suchen</button>
         </div>
         <div class="form-row">
-          <select id="mealSlot">
-            <option>Morgens</option>
-            <option>Mittags</option>
-            <option>Abends</option>
-            <option>Snacks</option>
-            <option>Getränke</option>
-          </select>
-          <input id="foodName" placeholder="Lebensmittel / Gericht" />
+          <select id="mealSlot"><option>Morgens</option><option>Mittags</option><option>Abends</option><option>Snacks</option><option>Getränke</option></select>
+          <input id="foodName" placeholder="Lebensmittel" />
           <input type="number" id="foodKcal" placeholder="kcal" />
-          <button class="primary" id="addFoodBtn">+ Eintragen</button>
+          <button class="primary" id="addFoodBtn">+ Loggen</button>
         </div>
-        <div id="calorieSummary" class="muted"></div>
-        <div class="progress-wrap"><div class="progress-bar" id="calorieBar"></div></div>
         <div id="foodList"></div>
       </div>
-    </section>
 
-    <!-- TAB 6: WAAGE -->
-    <section class="tab-panel" id="tab-weight">
-      <div class="card">
-        <h2>Smarte Waage & Jahresziel</h2>
+      <div id="xsub-weight" class="card" style="display:none;">
+        <h3>Smarte Waage</h3>
         <div class="form-row">
-          <input type="number" step="0.1" id="weightInput" placeholder="Gewicht (kg)" />
-          <input type="number" step="0.1" id="bmiInput" placeholder="BMI" />
-          <input type="number" step="0.1" id="bodyFatInput" placeholder="Körperfett (%)" />
-          <input type="number" step="0.1" id="weightGoalInput" placeholder="Zielgewicht (kg)" />
+          <input type="number" step="0.1" id="wKg" placeholder="kg" />
+          <input type="number" step="0.1" id="wBmi" placeholder="BMI" />
+          <input type="number" step="0.1" id="wFat" placeholder="Körperfett %" />
           <button class="primary" id="addWeightBtn">Speichern</button>
         </div>
         <canvas id="weightChart"></canvas>
       </div>
-    </section>
 
-    <!-- TAB 7: BÜCHER -->
-    <section class="tab-panel" id="tab-books">
-      <div class="card">
-        <h2>Lese-Tracker (4 Bücher / Jahr)</h2>
-        <div class="form-row">
-          <input id="bookTitle" placeholder="Buchtitel" />
-          <input type="number" id="bookPages" placeholder="Gesamtseiten" min="1" />
-          <button class="primary" id="addBookBtn">+ Buch anlegen</button>
-        </div>
+      <div id="xsub-books" class="card" style="display:none;">
+        <h3>Lese-Tracker (4 Bücher / Jahr)</h3>
         <div id="bookList"></div>
       </div>
-    </section>
 
-    <!-- TAB 8: STORE -->
-    <section class="tab-panel" id="tab-store">
-      <div class="card">
-        <h2>Sprossly Belohnungs-Store</h2>
-        <div class="habit-row">
-          <div>
-            <strong>+1 Extra Shisha-Kopf Joker</strong>
-            <div class="muted">Erhöht dein Wochenlimit straffrei um 1 Kopf.</div>
-          </div>
-          <button class="primary" id="buyShishaJoker">🪙 80 kaufen</button>
-        </div>
-        <div class="habit-row">
-          <div>
-            <strong>Cheat-Meal-Pass</strong>
-            <div class="muted">Einmalig Essen bestellen ohne schlechtes Gewissen.</div>
-          </div>
-          <button class="primary" id="buyCheatPass">🪙 120 kaufen</button>
-        </div>
+      <div id="xsub-wrapped" class="card" style="display:none;">
+        <h3>Sprossly Wrapped</h3>
+        <div id="wrappedBox"></div>
       </div>
-    </section>
 
-    <!-- TAB 9: WRAPPED -->
-    <section class="tab-panel" id="tab-wrapped">
-      <div class="card">
-        <h2>Sprossly Jahresrückblick (Wrapped)</h2>
-        <div class="wrapped-grid" id="wrappedCards"></div>
-      </div>
-    </section>
-
-    <!-- TAB 10: MEHR / ERINNERUNGEN -->
-    <section class="tab-panel" id="tab-more">
-      <div class="card">
-        <h2>Intelligente Erinnerungen & Backup</h2>
-        <p class="muted">Lokal starten, Cloud später. Abend-Check um 20:00 Uhr nur bei offenen Aufgaben; Blumen gießen jeden Sonntag um 12:30 Uhr.</p>
-        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-          <button class="primary" id="enableNotifBtn">🔔 Benachrichtigungen aktivieren</button>
-          <button id="testSmartCheckBtn">Test: 20:00 Uhr Smart-Check</button>
-          <button id="exportJsonBtn">⬇️ JSON-Backup</button>
-          <label class="pill" style="cursor:pointer;">⬆️ Import <input type="file" id="importJsonInput" accept=".json" hidden /></label>
+      <div id="xsub-backup" class="card" style="display:none;">
+        <h3>Erinnerungen & Backup</h3>
+        <div class="row">
+          <button class="primary" id="notifBtn">🔔 Benachrichtigungen</button>
+          <button id="smartBtn">Test: 20:00 Smart-Check</button>
+          <button id="exportBtn">⬇️ JSON-Backup</button>
+          <label class="pill" style="cursor:pointer;">⬆️ Import <input type="file" id="importFile" accept=".json" hidden /></label>
         </div>
       </div>
     </section>
   </main>
 
   <nav class="bottom-nav">
-    <button class="active" data-tab="dashboard">🏠 Heute</button>
-    <button data-tab="monster">🐾 Monster</button>
-    <button data-tab="calendar">📅 Kalender</button>
-    <button data-tab="cookbook">📖 Kochbuch</button>
-    <button data-tab="calories">🥗 Kalorien</button>
-    <button data-tab="weight">⚖️ Waage</button>
-    <button data-tab="books">📚 Bücher</button>
-    <button data-tab="store">🛒 Store</button>
-    <button data-tab="wrapped">🎁 Wrapped</button>
-    <button data-tab="more">⚙️ Mehr</button>
+    <button class="active" data-panel="today">🏠 Heute</button>
+    <button data-panel="monster">🐾 Monster</button>
+    <button data-panel="calendar">📅 Kalender</button>
+    <button data-panel="cookbook">📖 Kochbuch</button>
+    <button data-panel="more">⚙️ Mehr</button>
   </nav>
 
   <script>
-    const STORAGE_KEY = "sprossly_v1_state";
+    const KEY = "sprossly_v2_state";
     const todayISO = () => {
       const d = new Date();
       return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
     };
+    const STORE_ITEMS = [
+      { id: "shisha_joker", name: "+1 Extra Shisha-Kopf Joker", cost: 80, kind: "consumable" },
+      { id: "cheat_pass", name: "Cheat-Meal-Pass", cost: 120, kind: "consumable" },
+      { id: "xp_boost", name: "Doppel-XP-Tag", cost: 100, kind: "consumable" },
+      { id: "skin_crown", name: "Accessoire: Blattkrone", cost: 140, kind: "equip" },
+      { id: "skin_scarf", name: "Accessoire: Wald-Schal", cost: 110, kind: "equip" },
+      { id: "bg_moonlake", name: "Setting: Mondsee", cost: 160, kind: "bg" },
+      { id: "bg_ember", name: "Setting: Vulkan-Pfad", cost: 160, kind: "bg" }
+    ];
 
     const defaultState = () => ({
-      currentDate: todayISO(),
-      xp: 0,
-      coins: 50,
-      shishaJoker: 0,
-      cheatPasses: 0,
-      weightGoal: 78,
-      calorieGoal: 2300,
+      currentDate: todayISO(), xp: 0, coins: 120, prestiges: 0,
+      shishaJoker: 0, cheatPasses: 0, xpBoostDays: 0,
+      bg: "forest", owned: ["forest"], equippedAcc: null,
+      lastPetAt: 0,
+      monsters: [
+        { id: "sprossly", name: "Sprossly", element: "Pflanze", xp: 0, inBox: false, color: "#4ade80", stroke: "#14532d" },
+        { id: "aquarin", name: "Aquarin", element: "Wasser", xp: 0, inBox: true, color: "#38bdf8", stroke: "#0c4a6e" },
+        { id: "flammor", name: "Flammor", element: "Feuer", xp: 0, inBox: true, color: "#fb923c", stroke: "#7c2d12" }
+      ],
+      activeMonsterId: "sprossly",
       habits: [
         { id: "sport", name: "Sport (3×/Woche)", freq: "weekly", xp: 25, coins: 10 },
         { id: "kreatin", name: "Kreatin nehmen", freq: "daily", xp: 15, coins: 5 },
         { id: "essen", name: "Gesund essen", freq: "daily", xp: 20, coins: 8 },
-        { id: "shisha", name: "Shisha-Kopf (Limit: 6/Woche)", freq: "weekly", xp: 5, coins: 0 },
-        { id: "mealprep", name: "Meal Prep / Neues Rezept", freq: "biweekly", xp: 35, coins: 20 }
+        { id: "shisha", name: "Shisha-Kopf (Limit 6/Woche)", freq: "weekly", xp: 5, coins: 0 },
+        { id: "mealprep", name: "Meal Prep / Rezept", freq: "biweekly", xp: 35, coins: 20 }
       ],
-      logs: {}, // date -> { habitIds: [], foodOrdered: 0, foods: [] }
-      extraSavings: {}, // YYYY-MM -> amount
-      recipes: [],
-      weights: [],
+      widgets: { sport: true, shisha: true, essen: true, kreatin: true, order: true, savings: true },
+      logs: {}, extraSavings: {}, recipes: [], weights: [], coinLog: [],
       books: [
-        { id: 1, title: "Buch 1 (Q1)", totalPages: 300, currentPage: 0, done: false },
-        { id: 2, title: "Buch 2 (Q2)", totalPages: 300, currentPage: 0, done: false },
-        { id: 3, title: "Buch 3 (Q3)", totalPages: 300, currentPage: 0, done: false },
-        { id: 4, title: "Buch 4 (Q4)", totalPages: 300, currentPage: 0, done: false }
-      ],
-      lastSmartCheckDate: null
+        { title: "Buch 1 (Q1)", total: 300, cur: 0, done: false },
+        { title: "Buch 2 (Q2)", total: 300, cur: 0, done: false },
+        { title: "Buch 3 (Q3)", total: 300, cur: 0, done: false },
+        { title: "Buch 4 (Q4)", total: 300, cur: 0, done: false }
+      ]
     });
 
     let state = (() => {
-      try {
-        return { ...defaultState(), ...JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") };
-      } catch { return defaultState(); }
+      try { return { ...defaultState(), ...JSON.parse(localStorage.getItem(KEY) || "{}") }; }
+      catch { return defaultState(); }
     })();
 
-    const save = () => { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); renderAll(); };
+    const save = () => { localStorage.setItem(KEY, JSON.stringify(state)); render(); };
     const shiftDate = (iso, delta) => {
       const [y,m,d] = iso.split("-").map(Number);
-      const dt = new Date(y, m-1, d + delta);
+      const dt = new Date(y, m-1, d+delta);
       return `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,"0")}-${String(dt.getDate()).padStart(2,"0")}`;
     };
-    const getDayLog = (iso) => (state.logs[iso] ||= { habitIds: [], foodOrdered: 0, foods: [] });
-    const getWeekDates = (iso) => {
+    const dayLog = (iso) => (state.logs[iso] ||= { habitIds: [], foodOrdered: 0, foods: [] });
+    const weekDates = (iso) => {
       const [y,m,d] = iso.split("-").map(Number);
       const dt = new Date(y, m-1, d);
-      const day = (dt.getDay() + 6) % 7;
-      const mon = new Date(y, m-1, d - day);
+      const mon = new Date(y, m-1, d - ((dt.getDay()+6)%7));
       return Array.from({length:7}, (_,i) => {
-        const x = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i);
+        const x = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate()+i);
         return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,"0")}-${String(x.getDate()).padStart(2,"0")}`;
       });
     };
+    const grantXp = (pts, coins=0) => {
+      const mult = state.xpBoostDays > 0 ? 2 : 1;
+      const gained = pts * mult;
+      state.xp += gained; state.coins += coins;
+      state.monsters.forEach(m => m.xp += (m.id === state.activeMonsterId ? gained : Math.round(gained * 0.25)));
+    };
+    const logCoin = (label, cost) => {
+      state.coins -= cost;
+      state.coinLog.unshift({ date: todayISO(), label, cost });
+      state.coinLog = state.coinLog.slice(0, 40);
+    };
+
+    function drawMonsterSvg(m) {
+      const stage = Math.min(3, Math.floor(m.xp / 150) + 1);
+      const crest = stage >= 2 ? `<path d="M100 58 C88 20, 118 12, 130 34 C116 45, 110 54, 100 58 Z" fill="${m.color}" stroke="${m.stroke}" stroke-width="4"/>` : "";
+      const aura = stage >= 3 ? `<circle cx="100" cy="112" r="76" fill="none" stroke="#fde047" stroke-width="3" stroke-dasharray="8 8" opacity="0.8"/>` : "";
+      document.getElementById("monsterSvg").innerHTML = `
+        ${aura}
+        <ellipse cx="100" cy="178" rx="56" ry="11" fill="rgba(0,0,0,0.45)"/>
+        <path d="M56 64 C28 32, 20 60, 50 86 Z" fill="${m.color}" stroke="${m.stroke}" stroke-width="4.5"/>
+        <path d="M144 64 C172 32, 180 60, 150 86 Z" fill="${m.color}" stroke="${m.stroke}" stroke-width="4.5"/>
+        ${crest}
+        <ellipse cx="100" cy="116" rx="58" ry="53" fill="${m.color}" stroke="${m.stroke}" stroke-width="5"/>
+        <ellipse cx="100" cy="130" rx="34" ry="27" fill="rgba(255,255,255,0.45)" stroke="${m.stroke}" stroke-width="2.5"/>
+        <circle cx="77" cy="103" r="11" fill="#0f2918"/><circle cx="123" cy="103" r="11" fill="#0f2918"/>
+        <circle cx="73" cy="99" r="4.5" fill="#fff"/><circle cx="119" cy="99" r="4.5" fill="#fff"/>
+        <path d="M84 123 Q100 136 116 123" fill="none" stroke="${m.stroke}" stroke-width="4" stroke-linecap="round"/>
+        <ellipse cx="66" cy="164" rx="17" ry="10" fill="${m.color}" stroke="${m.stroke}" stroke-width="4"/>
+        <ellipse cx="134" cy="164" rx="17" ry="10" fill="${m.color}" stroke="${m.stroke}" stroke-width="4"/>
+      `;
+    }
 
     let charts = {};
     const upsertChart = (id, cfg) => {
@@ -468,332 +469,243 @@
       charts[id] = new Chart(el, cfg);
     };
 
-    function renderAll() {
-      const level = Math.floor(state.xp / 100) + 1;
+    function render() {
+      const lv = Math.floor(state.xp / 100) + 1;
       document.getElementById("dateLabel").textContent = state.currentDate;
-      document.getElementById("xpBadge").textContent = `${state.xp} XP · Lv. ${level}`;
+      document.getElementById("xpBadge").textContent = `${state.xp} XP · Lv. ${lv}`;
       document.getElementById("coinBadge").textContent = `🪙 ${state.coins}`;
 
-      const log = getDayLog(state.currentDate);
-      const dailyHabits = state.habits.filter(h => h.freq === "daily");
-      const openDaily = dailyHabits.filter(h => !log.habitIds.includes(h.id));
-      const pct = dailyHabits.length ? Math.round(((dailyHabits.length - openDaily.length) / dailyHabits.length) * 100) : 100;
-      document.getElementById("openSummary").textContent = `${openDaily.length} tägliche Habits offen (${pct}% erledigt)`;
+      const log = dayLog(state.currentDate);
+      const daily = state.habits.filter(h => h.freq === "daily");
+      const open = daily.filter(h => !log.habitIds.includes(h.id));
+      const pct = daily.length ? Math.round(((daily.length - open.length) / daily.length) * 100) : 100;
+      document.getElementById("openSummary").textContent = `${open.length} tägliche Habits offen (${pct}%)`;
       document.getElementById("openProgressBar").style.width = `${pct}%`;
 
-      // Habits list
-      const habitList = document.getElementById("habitList");
-      habitList.innerHTML = "";
+      // Week counts & Sport hint
+      const wk = weekDates(state.currentDate);
+      let sportWk = 0, shishaWk = 0, essenWk = 0, kreatinWk = 0, orderWk = 0;
+      wk.forEach(d => {
+        const l = state.logs[d]; if (!l) return;
+        if (l.habitIds.includes("sport")) sportWk++;
+        if (l.habitIds.includes("shisha")) shishaWk++;
+        if (l.habitIds.includes("essen")) essenWk++;
+        if (l.habitIds.includes("kreatin")) kreatinWk++;
+        orderWk += Number(l.foodOrdered || 0);
+      });
+      const sportLeft = Math.max(0, 3 - sportWk);
+      document.getElementById("sportHintPill").textContent = sportLeft ? `Sport: noch ${sportLeft}/3 diese Woche` : "Sport: Wochenziel ✅";
+
+      // Habits
+      const hl = document.getElementById("habitList"); hl.innerHTML = "";
       state.habits.forEach(h => {
         const checked = log.habitIds.includes(h.id);
-        const row = document.createElement("div");
-        row.className = "habit-row";
-        row.innerHTML = `
-          <div class="habit-left">
-            <input type="checkbox" ${checked ? "checked" : ""} />
-            <div>
-              <strong>${h.name}</strong>
-              <div class="muted"><span class="tag">${h.freq}</span> +${h.xp} XP · +${h.coins} 🪙</div>
-            </div>
-          </div>
-          <button class="danger" title="Löschen">🗑️</button>
-        `;
-        row.querySelector("input").addEventListener("change", (e) => {
-          if (e.target.checked && !log.habitIds.includes(h.id)) {
-            log.habitIds.push(h.id);
-            state.xp += h.xp; state.coins += h.coins;
-          } else if (!e.target.checked && log.habitIds.includes(h.id)) {
-            log.habitIds = log.habitIds.filter(x => x !== h.id);
-            state.xp = Math.max(0, state.xp - h.xp);
-            state.coins = Math.max(0, state.coins - h.coins);
-          }
+        const div = document.createElement("div"); div.className = "habit-row";
+        div.innerHTML = `<label class="row" style="flex:1;cursor:pointer;"><input type="checkbox" ${checked?"checked":""}/><div><strong>${h.name}</strong> <span class="tag">${h.freq}</span></div></label><button class="danger">🗑️</button>`;
+        div.querySelector("input").onchange = (e) => {
+          if (e.target.checked && !log.habitIds.includes(h.id)) { log.habitIds.push(h.id); grantXp(h.xp, h.coins); }
+          else if (!e.target.checked && log.habitIds.includes(h.id)) { log.habitIds = log.habitIds.filter(x=>x!==h.id); state.xp = Math.max(0, state.xp-h.xp); }
           save();
-        });
-        row.querySelector("button").addEventListener("click", () => {
-          state.habits = state.habits.filter(x => x.id !== h.id);
-          save();
-        });
-        habitList.appendChild(row);
+        };
+        div.querySelector("button").onclick = () => { state.habits = state.habits.filter(x=>x.id!==h.id); save(); };
+        hl.appendChild(div);
       });
 
-      // Week summary
-      const week = getWeekDates(state.currentDate);
-      let sportCount = 0, shishaCount = 0;
-      week.forEach(d => {
-        const l = state.logs[d];
-        if (!l) return;
-        if (l.habitIds.includes("sport")) sportCount++;
-        if (l.habitIds.includes("shisha")) shishaCount++;
-      });
+      // Widgets config & render
+      const wc = document.getElementById("widgetConfig");
+      const wLabels = { sport:"Sport", shisha:"Shisha-Ampel", essen:"Gesund essen", kreatin:"Kreatin", order:"Essen bestellt", savings:"Sparen" };
+      wc.innerHTML = Object.keys(wLabels).map(k => `<label style="margin-right:10px;"><input type="checkbox" ${state.widgets[k]?"checked":""} onchange="toggleWidget('${k}',this.checked)"/> ${wLabels[k]}</label>`).join("");
       const shishaLimit = 6 + state.shishaJoker;
-      document.getElementById("weekSummary").innerHTML = `
-        <div>🏋️ Sport: <strong>${sportCount}</strong> / 3 diese Woche</div>
-        <div>💨 Shisha-Köpfe: <strong>${shishaCount}</strong> / ${shishaLimit} Limit (inkl. ${state.shishaJoker} Joker)</div>
-      `;
-
-      // Savings
-      const ym = state.currentDate.slice(0, 7);
+      const shishaCls = shishaWk > shishaLimit ? "ampel-over" : (shishaWk === shishaLimit ? "ampel-warn" : "ampel-ok");
+      const ym = state.currentDate.slice(0,7);
       const extra = Number(state.extraSavings[ym] || 0);
-      const totalMonth = 300 + extra;
-      document.getElementById("savingsSummary").innerHTML = `
-        <div>Gespart diesen Monat: <strong>${totalMonth} €</strong> (300 € Dauerauftrag + ${extra} € Extra)</div>
-      `;
+      const wMap = {
+        sport: `🏋️ Sport: <strong>${sportWk}/3</strong>`,
+        shisha: `💨 Shisha: <span class="${shishaCls}">${shishaWk}/${shishaLimit}</span> (Joker: ${state.shishaJoker})`,
+        essen: `🥗 Gesund essen: <strong>${essenWk} Tage</strong>`,
+        kreatin: `💊 Kreatin: <strong>${kreatinWk} Tage</strong>`,
+        order: `🍔 Essen bestellt (Woche): <strong>${orderWk}×</strong>`,
+        savings: `💰 Sparen (Monat): <strong>${300+extra} €</strong>`
+      };
+      document.getElementById("weekWidgets").innerHTML = Object.keys(wMap).filter(k=>state.widgets[k]).map(k=>`<div class="habit-row">${wMap[k]}</div>`).join("");
+      document.getElementById("savingsText").textContent = `300 € Dauerauftrag + ${extra} € Extra = ${300+extra} €`;
 
-      // Monster info
-      const stages = ["Sprossling", "Knospenhüter", "Waldwächter"];
-      const stage = stages[Math.min(2, Math.floor((level - 1) / 5))];
-      document.getElementById("monsterTitle").textContent = `Sprossly — ${stage} (Lv. ${level})`;
-      document.getElementById("monsterSubtitle").textContent = `${state.xp % 100} / 100 XP bis zum nächsten Level`;
-      document.getElementById("xpBar").style.width = `${state.xp % 100}%`;
+      // Order +/-
+      const orderYear = Object.values(state.logs).reduce((s,l)=>s+Number(l.foodOrdered||0),0);
+      document.getElementById("orderCountLabel").textContent = `${log.foodOrdered}× an diesem Tag`;
+      document.getElementById("orderYearLabel").textContent = `Gesamt im Jahr: ${orderYear}× (Cheat-Pässe: ${state.cheatPasses})`;
+      document.getElementById("orderBox").classList.toggle("active-order", log.foodOrdered > 0);
 
-      // Calendar
-      const year = Number(state.currentDate.slice(0,4));
-      const month = Number(state.currentDate.slice(5,7));
-      document.getElementById("calMonthTitle").textContent = `Kalender ${year}-${String(month).padStart(2,"0")}`;
-      const cal = document.getElementById("calendarGrid");
-      cal.innerHTML = ["Mo","Di","Mi","Do","Fr","Sa","So"].map(x => `<div class="cal-head">${x}</div>`).join("");
-      const firstDay = (new Date(year, month-1, 1).getDay() + 6) % 7;
-      const daysInMonth = new Date(year, month, 0).getDate();
-      for (let i=0;i<firstDay;i++) cal.innerHTML += `<div></div>`;
-      for (let d=1;d<=daysInMonth;d++) {
-        const iso = `${year}-${String(month).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
-        const ids = (state.logs[iso]?.habitIds) || [];
-        const cls = [
-          "cal-day",
-          ids.includes("sport") ? "sport" : "",
-          ids.includes("kreatin") ? "kreatin" : "",
-          ids.includes("essen") ? "essen" : ""
-        ].join(" ");
-        const cell = document.createElement("div");
-        cell.className = cls;
-        cell.textContent = d;
-        cell.addEventListener("click", () => { state.currentDate = iso; switchTab("dashboard"); save(); });
-        cal.appendChild(cell);
-      }
+      // Monster stage
+      const activeM = state.monsters.find(m=>m.id===state.activeMonsterId) || state.monsters[0];
+      const mStage = Math.min(3, Math.floor(activeM.xp/150)+1);
+      const stageNames = ["Sprossling", "Knospenhüter", "Waldwächter (Endstufe)"];
+      document.getElementById("monsterNameTitle").textContent = `${activeM.name} (${activeM.element}) — ${stageNames[mStage-1]}`;
+      document.getElementById("monsterMeta").textContent = `Monster-XP: ${activeM.xp} · Prestige: ${state.prestiges} · Doppel-XP-Tage: ${state.xpBoostDays}`;
+      document.getElementById("monsterXpBar").style.width = `${(activeM.xp % 150)/150*100}%`;
+      document.getElementById("monsterStage").className = `stage ${state.bg}`;
+      document.getElementById("accBadge").textContent = state.equippedAcc ? `✨ ${state.equippedAcc}` : "Kein Accessoire";
+      drawMonsterSvg(activeM);
 
-      // Savings charts
-      const months = Array.from({length:12}, (_,i) => `${year}-${String(i+1).padStart(2,"0")}`);
-      const vals = months.map(m => 300 + Number(state.extraSavings[m] || 0));
-      const extraSum = months.reduce((a,m) => a + Number(state.extraSavings[m] || 0), 0);
-      upsertChart("savingsBarChart", {
-        type: "bar",
-        data: { labels: months.map(m=>m.slice(5)), datasets: [{ label: "€ gespart", data: vals, backgroundColor: "#22c55e" }] },
-        options: { responsive: true }
-      });
-      upsertChart("savingsPieChart", {
-        type: "doughnut",
-        data: { labels: ["Dauerauftrag (12×300€)", "Extra-Ersparnisse"], datasets: [{ data: [3600, extraSum], backgroundColor: ["#16a34a", "#86efac"] }] },
-        options: { responsive: true }
-      });
-
-      // Recipes
-      const recList = document.getElementById("recipeList");
-      recList.innerHTML = state.recipes.map((r, idx) => `
-        <div class="card">
-          <div style="display:flex; justify-content:space-between;">
-            <strong>${r.title}</strong>
-            <span class="tag">⭐ ${r.rating}/10</span>
+      // Monster Box
+      document.getElementById("monsterBoxList").innerHTML = state.monsters.map(m => `
+        <div class="habit-row">
+          <div><strong>${m.name}</strong> <span class="tag">${m.element}</span> · ${m.xp} XP · ${m.id===state.activeMonsterId?"Aktiv":(m.inBox?"In Lager-Box":"Bereit")}</div>
+          <div class="row">
+            ${m.id!==state.activeMonsterId?`<button class="primary" onclick="setActiveMonster('${m.id}')">Aktivieren</button>`:""}
+            ${m.id!==state.activeMonsterId?`<button onclick="toggleBox('${m.id}')">${m.inBox?"Aus Box holen":"In Box legen"}</button>`:""}
           </div>
-          <div class="muted">${r.cost || ""}</div>
-          <p style="margin:8px 0 0;">${r.notes || ""}</p>
-          <button class="danger" style="margin-top:8px;" onclick="deleteRecipe(${idx})">Löschen</button>
         </div>
       `).join("");
 
-      // Calories
-      const foods = log.foods || [];
-      const kcalSum = foods.reduce((s,f) => s + Number(f.kcal || 0), 0);
-      const goal = Number(state.calorieGoal || 2300);
-      document.getElementById("calorieGoalInput").value = goal;
-      document.getElementById("calorieSummary").textContent = `${kcalSum} / ${goal} kcal heute`;
-      document.getElementById("calorieBar").style.width = `${Math.min(100, Math.round(kcalSum/goal*100))}%`;
-      document.getElementById("foodList").innerHTML = foods.map((f,i) => `
-        <div class="habit-row"><span><strong>${f.slot}:</strong> ${f.name} (${f.kcal} kcal)</span><button class="danger" onclick="delFood(${i})">✕</button></div>
-      `).join("");
+      // Wardrobe
+      const accs = ["Accessoire: Blattkrone", "Accessoire: Wald-Schal"];
+      document.getElementById("wardrobeList").innerHTML = accs.map(a => {
+        const own = state.owned.includes(a);
+        const eq = state.equippedAcc === a;
+        return `<div class="habit-row"><span>${a}</span>${own?`<button onclick="toggleEquip('${a}')">${eq?"Ablegen":"Anlegen"}</button>`:`<span class="muted">Im Store kaufbar</span>`}</div>`;
+      }).join("");
 
-      // Weight
-      document.getElementById("weightGoalInput").value = state.weightGoal;
-      upsertChart("weightChart", {
-        type: "line",
-        data: {
-          labels: state.weights.map(w=>w.date),
-          datasets: [{ label: "Gewicht (kg)", data: state.weights.map(w=>w.weight), borderColor: "#16a34a", tension: 0.25 }]
-        }
-      });
+      // Medals
+      const medals = [
+        { name: "Endstufe erreicht", ok: mStage >= 3 || state.prestiges > 0 },
+        { name: "Spar-Meister", ok: (3600 + Object.values(state.extraSavings).reduce((a,b)=>a+Number(b),0)) >= 3900 },
+        { name: "Bücherfreund", ok: state.books.some(b=>b.done) },
+        { name: "Prestige-Legende", ok: state.prestiges >= 1 }
+      ];
+      document.getElementById("medalGrid").innerHTML = medals.map(m => `<div class="medal ${m.ok?"unlocked":""}"><strong>${m.ok?"🏅":"🔒"} ${m.name}</strong></div>`).join("");
 
-      // Books
-      const renderBooks = (targetId) => {
-        const el = document.getElementById(targetId);
-        if (!el) return;
-        el.innerHTML = state.books.map((b,i) => {
-          const pctB = Math.min(100, Math.round((b.currentPage / Math.max(1, b.totalPages)) * 100));
-          return `
-            <div class="habit-row" style="flex-direction:column; align-items:stretch;">
-              <div style="display:flex; justify-content:space-between;">
-                <strong>${b.done ? "✅ " : ""}${b.title}</strong>
-                <span>${b.currentPage} / ${b.totalPages} S. (${pctB}%)</span>
-              </div>
-              <input type="range" min="0" max="${b.totalPages}" value="${b.currentPage}" oninput="setBookPage(${i}, this.value)" />
-            </div>
-          `;
-        }).join("");
-      };
-      renderBooks("bookList");
-      renderBooks("booksMini");
-
-      // Wrapped
-      const healthyDays = Object.values(state.logs).filter(l => (l.habitIds||[]).includes("essen")).length;
-      const orderedTotal = Object.values(state.logs).reduce((s,l) => s + Number(l.foodOrdered||0), 0);
-      const booksDone = state.books.filter(b => b.done).length;
-      document.getElementById("wrappedCards").innerHTML = `
-        <div class="wrapped-card"><div>Gesund gegessen</div><div class="wrapped-num">${healthyDays}</div><div>Tage</div></div>
-        <div class="wrapped-card"><div>Gespart (Jahr)</div><div class="wrapped-num">${3600 + extraSum} €</div><div>inkl. Extra</div></div>
-        <div class="wrapped-card"><div>Bücher gelesen</div><div class="wrapped-num">${booksDone} / 4</div><div>Jahresziel</div></div>
-        <div class="wrapped-card"><div>Essen bestellt</div><div class="wrapped-num">${orderedTotal}×</div><div>Lieferdienst</div></div>
-      `;
-    }
-
-    window.deleteRecipe = (idx) => { state.recipes.splice(idx, 1); save(); };
-    window.delFood = (idx) => { getDayLog(state.currentDate).foods.splice(idx, 1); save(); };
-    window.setBookPage = (idx, page) => {
-      const b = state.books[idx];
-      b.currentPage = Number(page);
-      if (b.currentPage >= b.totalPages && !b.done) {
-        b.done = true; state.xp += 120; state.coins += 60;
+      // Calendar
+      const y = Number(state.currentDate.slice(0,4)), mo = Number(state.currentDate.slice(5,7));
+      document.getElementById("calTitle").textContent = `Kalender ${y}-${String(mo).padStart(2,"0")}`;
+      const cg = document.getElementById("calGrid"); cg.innerHTML = "";
+      const first = (new Date(y, mo-1, 1).getDay()+6)%7, days = new Date(y, mo, 0).getDate();
+      for(let i=0;i<first;i++) cg.innerHTML += `<div></div>`;
+      for(let d=1;d<=days;d++){
+        const iso = `${y}-${String(mo).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+        const ids = state.logs[iso]?.habitIds || [];
+        const el = document.createElement("div");
+        el.className = `cal-day ${ids.includes("sport")?"sport":""} ${ids.includes("kreatin")?"kreatin":""} ${ids.includes("essen")?"essen":""}`;
+        el.textContent = d;
+        el.onclick = () => { state.currentDate = iso; switchPanel("today"); save(); };
+        cg.appendChild(el);
       }
-      save();
-    };
 
-    function switchTab(tab) {
-      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
-      document.querySelectorAll("nav.bottom-nav button").forEach(b => b.classList.remove("active"));
-      document.getElementById(`tab-${tab}`)?.classList.add("active");
-      document.querySelector(`nav.bottom-nav button[data-tab="${tab}"]`)?.classList.add("active");
+      // Charts
+      const months = Array.from({length:12},(_,i)=>`${y}-${String(i+1).padStart(2,"0")}`);
+      const vals = months.map(m=>300+Number(state.extraSavings[m]||0));
+      const extraSum = months.reduce((a,m)=>a+Number(state.extraSavings[m]||0),0);
+      upsertChart("barChart", { type:"bar", data:{ labels:months.map(m=>m.slice(5)), datasets:[{ label:"€", data:vals, backgroundColor:"#22c55e" }] } });
+      upsertChart("pieChart", { type:"doughnut", data:{ labels:["Basis","Extra"], datasets:[{ data:[3600,extraSum], backgroundColor:["#16a34a","#86efac"] }] } });
+
+      // Recipes
+      document.getElementById("recList").innerHTML = state.recipes.map((r,i)=>`<div class="card"><strong>${r.title}</strong> <span class="tag">⭐ ${r.rating}/10</span><div class="muted">${r.cost}</div><p>${r.notes}</p><button class="danger" onclick="delRec(${i})">Löschen</button></div>`).join("");
+
+      // Store & Coin log
+      document.getElementById("storeList").innerHTML = STORE_ITEMS.map(it => {
+        const own = state.owned.includes(it.id) || state.owned.includes(it.name);
+        const label = (it.kind!=="consumable" && own) ? "Besitzt" : `${it.cost} 🪙`;
+        return `<div class="habit-row"><span><strong>${it.name}</strong></span><button class="primary" onclick="buyItem('${it.id}')">${label}</button></div>`;
+      }).join("");
+      document.getElementById("coinLogList").innerHTML = state.coinLog.length
+        ? state.coinLog.map(c=>`<div>${c.date}: −${c.cost} 🪙 — ${c.label}</div>`).join("")
+        : "Noch keine Münzen ausgegeben.";
+
+      // Foods, Weight, Books, Wrapped
+      document.getElementById("foodList").innerHTML = (log.foods||[]).map((f,i)=>`<div class="habit-row"><span>${f.slot}: ${f.name} (${f.kcal} kcal)</span><button class="danger" onclick="delFood(${i})">✕</button></div>`).join("");
+      upsertChart("weightChart", { type:"line", data:{ labels:state.weights.map(w=>w.date), datasets:[{ label:"kg", data:state.weights.map(w=>w.kg), borderColor:"#16a34a" }] } });
+      document.getElementById("bookList").innerHTML = state.books.map((b,i)=>`<div class="habit-row" style="flex-direction:column;align-items:stretch;"><div class="row" style="justify-content:space-between;"><strong>${b.done?"✅ ":""}${b.title}</strong><span>${b.cur}/${b.total} S.</span></div><input type="range" min="0" max="${b.total}" value="${b.cur}" oninput="setBook(${i},this.value)"/></div>`).join("");
+      const healthyDays = Object.values(state.logs).filter(l=>(l.habitIds||[]).includes("essen")).length;
+      const booksDone = state.books.filter(b=>b.done).length;
+      document.getElementById("wrappedBox").innerHTML = `<p>Gesund gegessen: <strong>${healthyDays} Tage</strong> · Gespart: <strong>${3600+extraSum} €</strong> · Bücher: <strong>${booksDone}/4</strong> · Essen bestellt: <strong>${orderYear}×</strong></p>`;
     }
 
-    document.querySelectorAll("nav.bottom-nav button").forEach(btn => {
-      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    window.toggleWidget = (k,v) => { state.widgets[k]=v; save(); };
+    window.setActiveMonster = (id) => { state.activeMonsterId=id; state.monsters.forEach(m=>{if(m.id===id)m.inBox=false;}); save(); };
+    window.toggleBox = (id) => { const m=state.monsters.find(x=>x.id===id); if(m)m.inBox=!m.inBox; save(); };
+    window.toggleEquip = (a) => { state.equippedAcc = state.equippedAcc===a ? null : a; save(); };
+    window.delRec = (i) => { state.recipes.splice(i,1); save(); };
+    window.delFood = (i) => { dayLog(state.currentDate).foods.splice(i,1); save(); };
+    window.setBook = (i,v) => { const b=state.books[i]; b.cur=Number(v); if(b.cur>=b.total&&!b.done){b.done=true;grantXp(120,60);} save(); };
+    window.buyItem = (id) => {
+      const it = STORE_ITEMS.find(x=>x.id===id); if(!it) return;
+      if(state.coins < it.cost) return alert("Nicht genug Münzen.");
+      if(it.id==="shisha_joker") state.shishaJoker++;
+      else if(it.id==="cheat_pass") state.cheatPasses++;
+      else if(it.id==="xp_boost") state.xpBoostDays++;
+      else if(it.kind==="bg") { state.owned.push(it.id); state.bg=it.id.replace("bg_",""); }
+      else { state.owned.push(it.name); state.equippedAcc=it.name; }
+      logCoin(it.name, it.cost); save();
+    };
+
+    function switchPanel(p){
+      document.querySelectorAll(".panel").forEach(x=>x.classList.remove("active"));
+      document.querySelectorAll("nav.bottom-nav button").forEach(x=>x.classList.remove("active"));
+      document.getElementById(`panel-${p}`)?.classList.add("active");
+      document.querySelector(`nav.bottom-nav button[data-panel="${p}"]`)?.classList.add("active");
+    }
+    document.querySelectorAll("nav.bottom-nav button").forEach(b=>b.onclick=()=>switchPanel(b.dataset.panel));
+    document.querySelectorAll(".subtab[data-msub]").forEach(b=>b.onclick=()=>{
+      document.querySelectorAll(".subtab[data-msub]").forEach(x=>x.classList.remove("active")); b.classList.add("active");
+      ["stage","box","wardrobe","legacy"].forEach(k=>document.getElementById(`msub-${k}`).style.display=k===b.dataset.msub?"block":"none");
     });
-    document.getElementById("prevDay").onclick = () => { state.currentDate = shiftDate(state.currentDate, -1); save(); };
-    document.getElementById("nextDay").onclick = () => { state.currentDate = shiftDate(state.currentDate, 1); save(); };
-    document.getElementById("todayBtn").onclick = () => { state.currentDate = todayISO(); save(); };
-    document.getElementById("orderFoodBtn").onclick = () => { getDayLog(state.currentDate).foodOrdered++; save(); };
-    document.getElementById("addHabitBtn").onclick = () => {
-      const name = document.getElementById("newHabitName").value.trim();
-      if (!name) return;
-      state.habits.push({ id: "h_" + Date.now(), name, freq: document.getElementById("newHabitFreq").value, xp: 20, coins: 10 });
-      document.getElementById("newHabitName").value = "";
-      save();
-    };
-    document.getElementById("addSavingsBtn").onclick = () => {
-      const val = Number(document.getElementById("extraSavingsInput").value || 0);
-      if (!val) return;
-      const ym = state.currentDate.slice(0,7);
-      state.extraSavings[ym] = Number(state.extraSavings[ym] || 0) + val;
-      document.getElementById("extraSavingsInput").value = "";
-      save();
-    };
-    document.getElementById("addRecipeBtn").onclick = () => {
-      const title = document.getElementById("recipeTitle").value.trim();
-      if (!title) return;
-      state.recipes.unshift({
-        title,
-        rating: Number(document.getElementById("recipeRating").value || 8),
-        cost: document.getElementById("recipeCost").value.trim(),
-        notes: document.getElementById("recipeNotes").value.trim()
-      });
-      state.xp += 30; state.coins += 15;
-      document.getElementById("recipeTitle").value = "";
-      document.getElementById("recipeNotes").value = "";
-      save();
-    };
-    document.getElementById("lookupBarcodeBtn").onclick = async () => {
-      const code = document.getElementById("barcodeInput").value.trim();
-      if (!code) return;
-      try {
-        const res = await fetch(`https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(code)}.json`);
-        const data = await res.json();
-        if (data.status === 1 && data.product) {
-          document.getElementById("foodName").value = data.product.product_name || code;
-          document.getElementById("foodKcal").value = Math.round(data.product.nutriments?.["energy-kcal_100g"] || 0);
-        } else alert("Produkt nicht gefunden.");
-      } catch { alert("Barcode-Abfrage fehlgeschlagen."); }
-    };
-    document.getElementById("addFoodBtn").onclick = () => {
-      const name = document.getElementById("foodName").value.trim();
-      const kcal = Number(document.getElementById("foodKcal").value || 0);
-      if (!name) return;
-      getDayLog(state.currentDate).foods.push({ slot: document.getElementById("mealSlot").value, name, kcal });
-      document.getElementById("foodName").value = "";
-      document.getElementById("foodKcal").value = "";
-      save();
-    };
-    document.getElementById("calorieGoalInput").onchange = (e) => { state.calorieGoal = Number(e.target.value || 2300); save(); };
-    document.getElementById("addWeightBtn").onclick = () => {
-      const weight = Number(document.getElementById("weightInput").value);
-      if (!weight) return;
-      state.weightGoal = Number(document.getElementById("weightGoalInput").value || state.weightGoal);
-      state.weights.push({
-        date: state.currentDate,
-        weight,
-        bmi: Number(document.getElementById("bmiInput").value || 0),
-        bodyFat: Number(document.getElementById("bodyFatInput").value || 0)
-      });
-      save();
-    };
-    document.getElementById("addBookBtn").onclick = () => {
-      const title = document.getElementById("bookTitle").value.trim();
-      const totalPages = Number(document.getElementById("bookPages").value || 250);
-      if (!title) return;
-      state.books.push({ id: Date.now(), title, totalPages, currentPage: 0, done: false });
-      document.getElementById("bookTitle").value = "";
-      document.getElementById("bookPages").value = "";
-      save();
-    };
-    document.getElementById("buyShishaJoker").onclick = () => {
-      if (state.coins < 80) return alert("Nicht genug Münzen.");
-      state.coins -= 80; state.shishaJoker++; save();
-    };
-    document.getElementById("buyCheatPass").onclick = () => {
-      if (state.coins < 120) return alert("Nicht genug Münzen.");
-      state.coins -= 120; state.cheatPasses++; save();
-    };
-    document.getElementById("enableNotifBtn").onclick = async () => {
-      if ("Notification" in window) await Notification.requestPermission();
-    };
-    document.getElementById("testSmartCheckBtn").onclick = () => {
-      const open = state.habits.filter(h => h.freq === "daily" && !getDayLog(todayISO()).habitIds.includes(h.id)).length;
-      const msg = open ? `Sprossly 20:00-Check: Du hast noch ${open} offene Habits!` : "Sprossly 20:00-Check: Alles erledigt!";
-      const b = document.getElementById("reminderBanner");
-      document.getElementById("reminderText").textContent = msg;
-      b.style.display = "flex";
-      if (Notification.permission === "granted") new Notification("Sprossly", { body: msg });
-    };
-    document.getElementById("dismissBanner").onclick = () => { document.getElementById("reminderBanner").style.display = "none"; };
-    document.getElementById("exportJsonBtn").onclick = () => {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `sprossly-backup-${todayISO()}.json`;
-      a.click();
-    };
-    document.getElementById("importJsonInput").onchange = (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const r = new FileReader();
-      r.onload = () => { state = { ...defaultState(), ...JSON.parse(r.result) }; save(); };
-      r.readAsText(file);
-    };
+    document.querySelectorAll(".subtab[data-xsub]").forEach(b=>b.onclick=()=>{
+      document.querySelectorAll(".subtab[data-xsub]").forEach(x=>x.classList.remove("active")); b.classList.add("active");
+      ["store","calories","weight","books","wrapped","backup"].forEach(k=>document.getElementById(`xsub-${k}`).style.display=k===b.dataset.xsub?"block":"none");
+    });
+    document.querySelectorAll(".bgBtn").forEach(b=>b.onclick=()=>{
+      const bg = b.dataset.bg;
+      if(bg==="forest" || state.owned.includes(`bg_${bg}`)) { state.bg=bg; save(); }
+      else alert("Bitte zuerst im Store freischalten.");
+    });
 
-    // Sunday 12:30 flower reminder check
-    const now = new Date();
-    if (now.getDay() === 0 && (now.getHours() > 12 || (now.getHours() === 12 && now.getMinutes() >= 30))) {
-      const b = document.getElementById("reminderBanner");
-      document.getElementById("reminderText").textContent = "🌸 Erinnerung: Heute ist Sonntag (ab 12:30 Uhr) – Blumen gießen!";
-      b.style.display = "flex";
-    }
+    document.getElementById("prevDay").onclick=()=>{state.currentDate=shiftDate(state.currentDate,-1);save();};
+    document.getElementById("nextDay").onclick=()=>{state.currentDate=shiftDate(state.currentDate,1);save();};
+    document.getElementById("todayBtn").onclick=()=>{state.currentDate=todayISO();save();};
+    document.getElementById("toggleWidgetConfig").onclick=()=>{const e=document.getElementById("widgetConfig");e.style.display=e.style.display==="none"?"block":"none";};
+    document.getElementById("orderPlus").onclick=()=>{dayLog(state.currentDate).foodOrdered++;save();};
+    document.getElementById("orderMinus").onclick=()=>{const l=dayLog(state.currentDate);l.foodOrdered=Math.max(0,l.foodOrdered-1);save();};
+    document.getElementById("addHabitBtn").onclick=()=>{const n=document.getElementById("newHabitName").value.trim();if(!n)return;state.habits.push({id:"h_"+Date.now(),name:n,freq:document.getElementById("newHabitFreq").value,xp:20,coins:10});document.getElementById("newHabitName").value="";save();};
+    document.getElementById("addSavingsBtn").onclick=()=>{const v=Number(document.getElementById("extraSavings").value||0);if(!v)return;const ym=state.currentDate.slice(0,7);state.extraSavings[ym]=Number(state.extraSavings[ym]||0)+v;document.getElementById("extraSavings").value="";save();};
+    document.getElementById("monsterStage").onclick=document.getElementById("petBtn").onclick=()=>{
+      const now = Date.now();
+      const wrap = document.getElementById("monsterWrap");
+      wrap.classList.add("pet"); setTimeout(()=>wrap.classList.remove("pet"), 320);
+      if(now - state.lastPetAt > 15000){ state.lastPetAt = now; grantXp(5, 1); document.getElementById("monsterReaction").textContent = "💚 Schnurrt & freut sich (+5 XP)!"; save(); }
+      else document.getElementById("monsterReaction").textContent = "✨ Genießt das Streicheln";
+    };
+    document.getElementById("feedBtn").onclick=()=>{
+      if(state.coins < 15) return alert("Nicht genug Münzen.");
+      logCoin("Monster gefüttert", 15);
+      const m = state.monsters.find(x=>x.id===state.activeMonsterId); if(m) m.xp += 35;
+      document.getElementById("monsterReaction").textContent = "🍃 Mjam! (+35 Monster-XP)";
+      save();
+    };
+    document.getElementById("prestigeBtn").onclick=()=>{
+      const m = state.monsters.find(x=>x.id===state.activeMonsterId);
+      if(!m || m.xp < 300) return alert("Braucht mind. 300 Monster-XP für Prestige.");
+      m.xp = 0; state.prestiges++;
+      state.monsters.push({ id:"egg_"+Date.now(), name:`Ei-Spross #${state.prestiges+1}`, element:"Licht", xp:0, inBox:true, color:"#a3e635", stroke:"#365314" });
+      save();
+    };
+    document.getElementById("addRecBtn").onclick=()=>{const t=document.getElementById("recTitle").value.trim();if(!t)return;state.recipes.unshift({title:t,rating:Number(document.getElementById("recRating").value||8),cost:document.getElementById("recCost").value.trim(),notes:document.getElementById("recNotes").value.trim()});grantXp(30,15);document.getElementById("recTitle").value="";document.getElementById("recNotes").value="";save();};
+    document.getElementById("addFoodBtn").onclick=()=>{const n=document.getElementById("foodName").value.trim();if(!n)return;dayLog(state.currentDate).foods.push({slot:document.getElementById("mealSlot").value,name:n,kcal:Number(document.getElementById("foodKcal").value||0)});document.getElementById("foodName").value="";document.getElementById("foodKcal").value="";save();};
+    document.getElementById("lookupBtn").onclick=async()=>{const c=document.getElementById("barcodeInput").value.trim();if(!c)return;try{const r=await fetch(`https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(c)}.json`);const d=await r.json();if(d.status===1){document.getElementById("foodName").value=d.product.product_name||c;document.getElementById("foodKcal").value=Math.round(d.product.nutriments?.["energy-kcal_100g"]||0);}else alert("Nicht gefunden.");}catch{alert("Fehler bei Abfrage.");}};
+    let camStream = null;
+    document.getElementById("toggleCamBtn").onclick=async()=>{
+      const vid = document.getElementById("camVideo");
+      if(camStream){ camStream.getTracks().forEach(t=>t.stop()); camStream=null; vid.style.display="none"; return; }
+      try{ camStream = await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}}); vid.srcObject=camStream; vid.style.display="block"; }
+      catch{ alert("Kamera nicht freigegeben – Barcode manuell eintippen."); }
+    };
+    document.getElementById("addWeightBtn").onclick=()=>{const kg=Number(document.getElementById("wKg").value);if(!kg)return;state.weights.push({date:state.currentDate,kg,bmi:Number(document.getElementById("wBmi").value||0),fat:Number(document.getElementById("wFat").value||0)});save();};
+    document.getElementById("notifBtn").onclick=async()=>{if("Notification"in window)await Notification.requestPermission();};
+    document.getElementById("smartBtn").onclick=()=>{const o=state.habits.filter(h=>h.freq==="daily"&&!dayLog(todayISO()).habitIds.includes(h.id)).length;const msg=o?`Sprossly 20:00-Check: Noch ${o} offene Habits.`:`Sprossly 20:00-Check: Alles erledigt!`;document.getElementById("reminderText").textContent=msg;document.getElementById("reminderBanner").style.display="flex";if(Notification.permission==="granted")new Notification("Sprossly",{body:msg});};
+    document.getElementById("dismissBanner").onclick=()=>document.getElementById("reminderBanner").style.display="none";
+    document.getElementById("exportBtn").onclick=()=>{const b=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=`sprossly-v2-${todayISO()}.json`;a.click();};
+    document.getElementById("importFile").onchange=(e)=>{const f=e.target.files?.[0];if(!f)retun;const r=new FileReader();r.onload=()=>{state={...defaultState(),...JSON.parse(r.result)};save();};r.readAsText(f);};
 
-    renderAll();
+    render();
   </script>
 </body>
 </html>
