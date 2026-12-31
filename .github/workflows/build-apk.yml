@@ -26,10 +26,10 @@ jobs:
 
       - name: Web-Dateien vorbereiten (www/)
         run: |
-          ls -la
           test -f index.html
           mkdir -p www
           cp index.html www/index.html
+          if [ -d assets ]; then cp -r assets www/assets; fi
 
       - name: Capacitor initialisieren & Android hinzufügen
         run: |
@@ -38,6 +38,46 @@ jobs:
           npx cap init "Sprossly" "de.sprossly.app" --web-dir www
           npx cap add android
           npx cap sync android
+
+      - name: Kamera-Berechtigung in AndroidManifest.xml eintragen
+        run: |
+          MANIFEST="android/app/src/main/AndroidManifest.xml"
+          if ! grep -q "android.permission.CAMERA" "$MANIFEST"; then
+            sed -i 's|<application|<uses-permission android:name="android.permission.CAMERA" />\n    <uses-feature android:name="android.hardware.camera" android:required="false" />\n    <application|' "$MANIFEST"
+          fi
+          cat "$MANIFEST"
+
+      - name: Grünes Blatt als App-Icon generieren
+        run: |
+          cat << 'EOF' > make_icon.py
+          from PIL import Image, ImageDraw
+          import os
+          sizes = {
+              "mipmap-mdpi": 48,
+              "mipmap-hdpi": 72,
+              "mipmap-xhdpi": 96,
+              "mipmap-xxhdpi": 144,
+              "mipmap-xxxhdpi": 192,
+          }
+          for folder, s in sizes.items():
+              path = f"android/app/src/main/res/{folder}"
+              if not os.path.isdir(path):
+                  continue
+              img = Image.new("RGBA", (s, s), (20, 83, 45, 255))
+              d = ImageDraw.Draw(img)
+              d.ellipse([int(s*0.12), int(s*0.12), int(s*0.88), int(s*0.88)], fill=(22, 163, 74, 255))
+              leaf = [
+                  (int(s*0.50), int(s*0.22)),
+                  (int(s*0.74), int(s*0.44)),
+                  (int(s*0.50), int(s*0.78)),
+                  (int(s*0.26), int(s*0.44)),
+              ]
+              d.polygon(leaf, fill=(187, 247, 208, 255))
+              d.line([(int(s*0.50), int(s*0.30)), (int(s*0.50), int(s*0.78))], fill=(20, 83, 45, 255), width=max(2, s//28))
+              img.save(f"{path}/ic_launcher.png")
+              img.save(f"{path}/ic_launcher_round.png")
+          EOF
+          python3 make_icon.py || true
 
       - name: Android Debug APK bauen
         run: |
